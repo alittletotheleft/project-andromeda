@@ -1,16 +1,30 @@
+using System;
 using UnityEngine;
+
+[Serializable]
+public struct LevelSequence
+{
+    public Level level;
+    public float preDelay; 
+    public float postDelay; 
+}
 
 public class LevelsManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private GameState gameState;
+    [SerializeField] private LevelSequence[] levelSequences;
+    
+    public void StartLevel(Level level)
     {
-        
+        // Set current level
+        // Play level intro
     }
 
-    // Update is called once per frame
-    void Update()
+    public void EndLevel()
     {
-        
+        // Get current level
+        // Play level outro
+
+        // Do something
     }
 }

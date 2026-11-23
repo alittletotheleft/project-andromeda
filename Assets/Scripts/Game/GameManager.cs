@@ -2,15 +2,19 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private LevelsManager levelsManager;
+    private ShipManager shipManager;
+    private UIManager uIManager;
+    
+    private void Awake()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
+        levelsManager = GetComponentInChildren<LevelsManager>();
+        shipManager = GetComponentInChildren<ShipManager>();
+        uIManager = GetComponentInChildren<UIManager>();
+    }   
+     
+    private void Start()
     {
-        
+        // Start game at Level 1   
     }
 }
