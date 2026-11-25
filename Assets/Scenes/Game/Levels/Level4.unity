@@ -128,7 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 716928265}
-  - component: {fileID: 716928266}
+  - component: {fileID: 716928267}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: LevelManager
@@ -151,7 +151,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &716928266
+--- !u!114 &716928267
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -160,9 +160,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 716928264}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a693a6051a8c70542915b6d4c58f00b5, type: 3}
+  m_Script: {fileID: 11500000, guid: e5d653fd089681b4aa4532050af58690, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Level1Manager
+  m_EditorClassIdentifier: Assembly-CSharp::Level4Manager
   _LevelData: {fileID: 11400000, guid: 11eb61e6242b6704f9b70919268eecf7, type: 2}
   _GameState: {fileID: 11400000, guid: 0e80ad5ae84934f41add9d1847b70cb9, type: 2}
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}

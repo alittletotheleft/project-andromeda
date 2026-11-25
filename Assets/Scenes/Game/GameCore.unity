@@ -119,6 +119,50 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &86577028
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 86577029}
+  - component: {fileID: 86577030}
+  m_Layer: 0
+  m_Name: LevelLoadManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &86577029
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86577028}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1916273686}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &86577030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86577028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91a7146d4be2b7f4785ea869b217943a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelLoadManager
 --- !u!43 &97045140
 Mesh:
   m_ObjectHideFlags: 0
@@ -441,17 +485,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8649112028680787534, guid: 9afc97ce1c45e764f80e6692246b4ef3, type: 3}
   m_PrefabInstance: {fileID: 246600696}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &246600698 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8757820646994160846, guid: 9afc97ce1c45e764f80e6692246b4ef3, type: 3}
-  m_PrefabInstance: {fileID: 246600696}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!1001 &276337897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -606,17 +639,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2241070402299026968, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
   m_PrefabInstance: {fileID: 276337897}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &276337899 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6520153342199101963, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
-  m_PrefabInstance: {fileID: 276337897}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1576,6 +1598,58 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &941066589
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 941066590}
+  - component: {fileID: 941066591}
+  m_Layer: 0
+  m_Name: ShipManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &941066590
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941066589}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1916273686}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &941066591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941066589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe3a71fcd7e157d40b39b9a244bb00c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipManager
+  _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
+  _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
+  navigationScreen: {fileID: 1825686949}
+  fuelScreen: {fileID: 1240839372}
+  temperatureScreen: {fileID: 1107208704}
+  oxygenScreen: {fileID: 1967600308}
+  menuScreen: {fileID: 1615374649}
+  steeringWheel: {fileID: 571298946}
 --- !u!1 &970309187
 GameObject:
   m_ObjectHideFlags: 0
@@ -1743,6 +1817,17 @@ Transform:
   - {fileID: 571298945}
   m_Father: {fileID: 7894454523851201056}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1107208704 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6520153342199101963, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
+  m_PrefabInstance: {fileID: 7195013931445549928}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!43 &1154060046
 Mesh:
   m_ObjectHideFlags: 0
@@ -2137,6 +2222,17 @@ Transform:
   - {fileID: 4359673606680782871}
   m_Father: {fileID: 7894454523851201056}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1240839372 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8757820646994160846, guid: 9afc97ce1c45e764f80e6692246b4ef3, type: 3}
+  m_PrefabInstance: {fileID: 246600696}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!43 &1263197907
 Mesh:
   m_ObjectHideFlags: 0
@@ -2754,6 +2850,17 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!114 &1615374649 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1058750894502056000, guid: 073e3d7491252e143922a75be2afb3af, type: 3}
+  m_PrefabInstance: {fileID: 3254014638242000672}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!1 &1773789377
 GameObject:
   m_ObjectHideFlags: 0
@@ -2913,6 +3020,17 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1825686949 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8757820646994160846, guid: 9afc97ce1c45e764f80e6692246b4ef3, type: 3}
+  m_PrefabInstance: {fileID: 577076166977267910}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!43 &1873839072
 Mesh:
   m_ObjectHideFlags: 0
@@ -3124,6 +3242,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1452930535}
+  - {fileID: 941066590}
+  - {fileID: 86577029}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1916273687
@@ -3142,12 +3262,8 @@ MonoBehaviour:
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
   _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
   _LevelProgression: {fileID: 11400000, guid: 25c01736ad0be2f4eb63efb124355934, type: 2}
-  navigationScreen: {fileID: 577076166977267911}
-  fuelScreen: {fileID: 246600698}
-  temperatureScreen: {fileID: 7195013931445549929}
-  oxygenScreen: {fileID: 276337899}
-  menuScreen: {fileID: 3254014638242000673}
-  steeringWheel: {fileID: 571298946}
+  _ShipManager: {fileID: 941066591}
+  _LevelLoadManager: {fileID: 86577030}
 --- !u!114 &1916273688
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3355,6 +3471,17 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!114 &1967600308 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6520153342199101963, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
+  m_PrefabInstance: {fileID: 276337897}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!43 &2109039194
 Mesh:
   m_ObjectHideFlags: 0
@@ -3935,17 +4062,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9afc97ce1c45e764f80e6692246b4ef3, type: 3}
---- !u!114 &577076166977267911 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8757820646994160846, guid: 9afc97ce1c45e764f80e6692246b4ef3, type: 3}
-  m_PrefabInstance: {fileID: 577076166977267910}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!114 &669388786741451823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38898,17 +39014,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 073e3d7491252e143922a75be2afb3af, type: 3}
---- !u!114 &3254014638242000673 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1058750894502056000, guid: 073e3d7491252e143922a75be2afb3af, type: 3}
-  m_PrefabInstance: {fileID: 3254014638242000672}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!64 &3360632144882899595
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -40948,17 +41053,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
---- !u!114 &7195013931445549929 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6520153342199101963, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
-  m_PrefabInstance: {fileID: 7195013931445549928}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
 --- !u!114 &7326468822163169737
 MonoBehaviour:
   m_ObjectHideFlags: 0

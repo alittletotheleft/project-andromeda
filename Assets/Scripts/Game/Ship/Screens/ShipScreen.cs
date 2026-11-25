@@ -13,10 +13,13 @@ public class ShipScreen : MonoBehaviour
 
     public void Clear()
     {
+        if (transform.childCount == 0) return;
+        Debug.Log($"{name}: {transform.childCount}");
+        
         int index;
         for (index = transform.childCount; index > 0; index--)
         {
-            Destroy(transform.GetChild(index).gameObject);
+            Destroy(transform.GetChild(index-1).gameObject);
         }
     }
     

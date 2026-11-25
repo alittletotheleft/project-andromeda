@@ -1,15 +1,8 @@
 using System.Collections;
-using System.Collections.Concurrent;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
 
-public struct CurrentLevel
-{
-    public LevelData data;
-    public LevelManager manager;
-}
+
 
 public class GameManager : MonoBehaviour
 {
@@ -19,31 +12,15 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ShipComponents _ShipComponents;
     [SerializeField] private LevelProgression _LevelProgression;
 
-    [Header("Ship Screens")]
-    [SerializeField] private ShipScreen navigationScreen;
-    [SerializeField] private ShipScreen fuelScreen;
-    [SerializeField] private ShipScreen temperatureScreen;
-    [SerializeField] private ShipScreen oxygenScreen;
-    [SerializeField] private ShipScreen menuScreen;
-
-    [Header("Ship Components")]
-    [SerializeField] private SteeringWheel steeringWheel;
+    [Header("Sub-Managers")]
+    [SerializeField] private ShipManager _ShipManager;
+    [SerializeField] private LevelLoadManager _LevelLoadManager;
 
     private CurrentLevel currentLevel = new() { data = null, manager = null };
 
     private void Awake()
     {
-        InitializeShipData();
-    }
-
-    private void InitializeShipData()
-    {
-        _ShipScreens.navigationScreen = navigationScreen;
-        _ShipScreens.fuelScreen = fuelScreen;
-        _ShipScreens.temperatureScreen = temperatureScreen;
-        _ShipScreens.oxygenScreen = oxygenScreen;
-        _ShipScreens.menuScreen = menuScreen;
-        _ShipComponents.steeringWheel = steeringWheel;
+        _ShipManager.InitializeShipData();
     }
 
     private void Start()
@@ -88,7 +65,7 @@ public class GameManager : MonoBehaviour
 
     public void OnLevelComplete()
     {
-        Debug.Log("Hallo");
+        _ShipManager.ClearAllScreens();
         StartCoroutine(LoadNextLevel());
     }
 
@@ -115,5 +92,6 @@ public class GameManager : MonoBehaviour
         while (!asyncLoad.isDone) { yield return null; }
 
         GetCurrentLevel();
+        StartLevel();
     }
 }

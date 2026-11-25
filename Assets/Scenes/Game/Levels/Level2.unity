@@ -160,9 +160,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 716928264}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a693a6051a8c70542915b6d4c58f00b5, type: 3}
+  m_Script: {fileID: 11500000, guid: ec380ae37c6307b41a584c4e885dd138, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Level1Manager
+  m_EditorClassIdentifier: Assembly-CSharp::Level2Manager
   _LevelData: {fileID: 11400000, guid: 3ca7dd8c608fe754e9aa12999a637eba, type: 2}
   _GameState: {fileID: 11400000, guid: 0e80ad5ae84934f41add9d1847b70cb9, type: 2}
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}

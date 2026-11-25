@@ -449,10 +449,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Button
       objectReference: {fileID: 0}
-    - target: {fileID: 6395937573741784496, guid: dca1d302731e1d848a2829920b3bcd69, type: 3}
-      propertyPath: levelComplete
-      value: 
-      objectReference: {fileID: 11400000, guid: ce08a48de09536349a90402685a151ae, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
