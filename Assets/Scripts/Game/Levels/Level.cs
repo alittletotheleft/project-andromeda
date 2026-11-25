@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Timeline;
 
-[CreateAssetMenu(fileName = "New Level", menuName = "ScriptableObjects/Level")]
-public class Level : ScriptableObject
+[CreateAssetMenu(fileName = "New Level Data", menuName = "ScriptableObjects/Level Data")]
+public class LevelData : ScriptableObject
 {
     public int id = 0;
     public float length = 60.0f;

@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Game State", menuName = "ScriptableObjects/Game State")]
 public class GameState : ScriptableObject
 {
-    public Level currentLevel;
+    public LevelData currentLevel;
     public int health;
     public int fuel;
     public int temperature;
