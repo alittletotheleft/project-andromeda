@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 49ff8b80164761a44ab04bb435c4c86d, type: 3}
-  m_Name: SceneChange
+  m_Name: SceneLoad
   m_EditorClassIdentifier: Assembly-CSharp::SceneChangeEvent

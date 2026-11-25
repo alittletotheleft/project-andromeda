@@ -52,7 +52,13 @@ public class GameManager : MonoBehaviour
             AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(defaultLevel, LoadSceneMode.Additive);
             while (!asyncLoad.isDone) { yield return null; }
             Debug.Log($"{name}: Loaded level \"{defaultLevel}\"");
+        
         }
+        if (SceneManager.GetActiveScene().name != "GameCore")
+        {
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName("GameCore"));
+        }
+
         currentLevelManagerGO = GameObject.FindGameObjectWithTag("LevelManager");
         currentLevelManager = currentLevelManagerGO.GetComponent<LevelManager>();
         if (currentLevelManager == null)

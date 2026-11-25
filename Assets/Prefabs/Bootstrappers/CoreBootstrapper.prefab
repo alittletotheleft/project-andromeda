@@ -44,4 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dadf59ea75cfef48ada6f909a11e0c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bootstrapper
+  _SceneLoadEvent: {fileID: 11400000, guid: 0709a0358adbcd64e93b392e9faf2cff, type: 2}
   scene: Core
