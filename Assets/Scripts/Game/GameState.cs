@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Game State", menuName = "ScriptableObjects/Game State")]
+[CreateAssetMenu(fileName = "Game State", menuName = "ScriptableObjects/Data/Game State")]
 public class GameState : ScriptableObject
 {
     public LevelData currentLevel;

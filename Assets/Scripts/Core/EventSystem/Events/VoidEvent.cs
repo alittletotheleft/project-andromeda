@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "New Void Event", menuName = "ScriptableObjects/Events/Void Event")]
 public class VoidEvent : ScriptableObject
 {
     private List<VoidEventListener> _listeners = new List<VoidEventListener>();
