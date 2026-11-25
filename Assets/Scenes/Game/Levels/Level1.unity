@@ -128,9 +128,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 716928265}
+  - component: {fileID: 716928266}
   m_Layer: 0
   m_Name: LevelManager
-  m_TagString: Untagged
+  m_TagString: LevelManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -150,6 +151,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &716928266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716928264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a693a6051a8c70542915b6d4c58f00b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Level1Manager
+  _GameState: {fileID: 11400000, guid: 0e80ad5ae84934f41add9d1847b70cb9, type: 2}
+  _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
+  _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
+  levelString: Level1
+  nextLevelString: Level2
 --- !u!1001 &4788441496671295680
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -162,6 +180,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameBootstrapper
       objectReference: {fileID: 0}
+    - target: {fileID: 7507598991823322476, guid: 169257967734ac04e8805d9871f89bdd, type: 3}
+      propertyPath: _SceneChangeEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: 0709a0358adbcd64e93b392e9faf2cff, type: 2}
     - target: {fileID: 8513741196153714590, guid: 169257967734ac04e8805d9871f89bdd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
