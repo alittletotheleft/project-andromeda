@@ -2,16 +2,16 @@ using UnityEngine;
 
 public class TestLevelManager : LevelManager
 {
-    // TODO: Loading interface should return the Interface object that was loaded
-    [SerializeField] private GameObject testInterface;
+    [Space]
+    [SerializeField] private GameObject testInterfaceObject;
 
     public override void StartLevel()
     {
-        _ShipScreens.temperatureScreen.Load(testInterface);
+        _ShipScreens.temperatureScreen.Load(testInterfaceObject);
     }
 
     public override void EndLevel()
     {
-
+        
     }
 }

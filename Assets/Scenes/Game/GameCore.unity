@@ -3102,6 +3102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1916273686}
   - component: {fileID: 1916273687}
+  - component: {fileID: 1916273688}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3140,13 +3141,41 @@ MonoBehaviour:
   _GameState: {fileID: 11400000, guid: 0e80ad5ae84934f41add9d1847b70cb9, type: 2}
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
   _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
-  defaultLevel: Level1
+  _LevelProgression: {fileID: 11400000, guid: 25c01736ad0be2f4eb63efb124355934, type: 2}
   navigationScreen: {fileID: 577076166977267911}
   fuelScreen: {fileID: 246600698}
   temperatureScreen: {fileID: 7195013931445549929}
   oxygenScreen: {fileID: 276337899}
   menuScreen: {fileID: 3254014638242000673}
   steeringWheel: {fileID: 571298946}
+--- !u!114 &1916273688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916273685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 726401ea72ffd144d82ada7aa97e1e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoidEventListener
+  _event: {fileID: 11400000, guid: a9f35094929024243bca7e1cc60f0759, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1916273687}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: OnLevelComplete
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!43 &1939418315
 Mesh:
   m_ObjectHideFlags: 0

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 891546a57cbc850449d805c7d2201e27, type: 3}
+  m_Name: Level Progression
+  m_EditorClassIdentifier: Assembly-CSharp::LevelProgression
+  levels:
+  - {fileID: 11400000, guid: 0f6a3bbf422dcf3488a110f13976b5d8, type: 2}
+  - {fileID: 11400000, guid: 3ca7dd8c608fe754e9aa12999a637eba, type: 2}
+  - {fileID: 11400000, guid: 3a71e6666699a9544b40c8ae19e2c311, type: 2}
+  - {fileID: 11400000, guid: 11eb61e6242b6704f9b70919268eecf7, type: 2}

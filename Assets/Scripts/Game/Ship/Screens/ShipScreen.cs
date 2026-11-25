@@ -4,6 +4,13 @@ using UnityEngine.UIElements;
 
 public class ShipScreen : MonoBehaviour
 {
+    private ShipInterface currentInterface = null;
+    
+    public ShipInterface GetInterface()
+    {
+        return currentInterface;
+    }
+
     public void Clear()
     {
         int index;
@@ -13,7 +20,7 @@ public class ShipScreen : MonoBehaviour
         }
     }
     
-    public void Load(GameObject newInterface)
+    public ShipInterface Load(GameObject newInterface)
     {
         Clear();
 
@@ -21,6 +28,9 @@ public class ShipScreen : MonoBehaviour
         Canvas screen = Instantiate(interfaceCanvas, transform, false);
         RectTransform screenTransform = screen.GetComponent<RectTransform>(); 
         screenTransform.localPosition = Vector3.zero;
+
+        currentInterface = screen.GetComponent<ShipInterface>();
+        return currentInterface;
     }
 
     public void Activate() { }

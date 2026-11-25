@@ -1,7 +1,15 @@
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+public struct CurrentLevel
+{
+    public LevelData data;
+    public LevelManager manager;
+}
 
 public class GameManager : MonoBehaviour
 {
@@ -9,7 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameState _GameState;
     [SerializeField] private ShipScreens _ShipScreens;
     [SerializeField] private ShipComponents _ShipComponents;
-    [SerializeField] private string defaultLevel = "Level1";
+    [SerializeField] private LevelProgression _LevelProgression;
 
     [Header("Ship Screens")]
     [SerializeField] private ShipScreen navigationScreen;
@@ -21,8 +29,8 @@ public class GameManager : MonoBehaviour
     [Header("Ship Components")]
     [SerializeField] private SteeringWheel steeringWheel;
 
-    private LevelManager currentLevelManager = null;
- 
+    private CurrentLevel currentLevel = new() { data = null, manager = null };
+
     private void Awake()
     {
         InitializeShipData();
@@ -30,12 +38,12 @@ public class GameManager : MonoBehaviour
 
     private void InitializeShipData()
     {
-        _ShipScreens.navigationScreen   = navigationScreen;
-        _ShipScreens.fuelScreen         = fuelScreen;
-        _ShipScreens.temperatureScreen  = temperatureScreen;
-        _ShipScreens.oxygenScreen       = oxygenScreen;
-        _ShipScreens.menuScreen         = menuScreen;
-        _ShipComponents.steeringWheel   = steeringWheel;
+        _ShipScreens.navigationScreen = navigationScreen;
+        _ShipScreens.fuelScreen = fuelScreen;
+        _ShipScreens.temperatureScreen = temperatureScreen;
+        _ShipScreens.oxygenScreen = oxygenScreen;
+        _ShipScreens.menuScreen = menuScreen;
+        _ShipComponents.steeringWheel = steeringWheel;
     }
 
     private void Start()
@@ -49,36 +57,63 @@ public class GameManager : MonoBehaviour
         GameObject currentLevelManagerGO = GameObject.FindGameObjectWithTag("LevelManager");
         if (currentLevelManagerGO == null)
         {
-            AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(defaultLevel, LoadSceneMode.Additive);
+            AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(_LevelProgression.levels[0].sceneName, LoadSceneMode.Additive);
             while (!asyncLoad.isDone) { yield return null; }
-            Debug.Log($"{name}: Loaded level \"{defaultLevel}\"");
-        
+            Debug.Log($"{name}: Loaded level \"{_LevelProgression.levels[0].sceneName}\"");
         }
         if (SceneManager.GetActiveScene().name != "GameCore")
         {
             SceneManager.SetActiveScene(SceneManager.GetSceneByName("GameCore"));
         }
 
-        currentLevelManagerGO = GameObject.FindGameObjectWithTag("LevelManager");
-        currentLevelManager = currentLevelManagerGO.GetComponent<LevelManager>();
-        if (currentLevelManager == null)
+        GetCurrentLevel();
+        StartLevel();
+    }
+
+    private void GetCurrentLevel()
+    {
+        GameObject currentLevelManagerGO = GameObject.FindGameObjectWithTag("LevelManager");
+        currentLevel.manager = currentLevelManagerGO.GetComponent<LevelManager>();
+        currentLevel.data = currentLevel.manager.GetData();
+        if (currentLevel.manager == null)
         {
             Debug.LogError($"{name} [ERROR]: Could not find the current level's Manager.");
         }
-
-        StartLevel();
     }
 
     private void StartLevel()
     {
-        Debug.Log($"{currentLevelManager}");
-        currentLevelManager.StartLevel();
+        currentLevel.manager.StartLevel();
     }
 
-    private IEnumerator CompleteLevel()
+    public void OnLevelComplete()
     {
-        // yield return await currentLevelManager.EndLevel();
-        SceneManager.LoadScene(currentLevelManager.GetNextLevel(), LoadSceneMode.Additive);
-        yield return SceneManager.UnloadSceneAsync(currentLevelManager.GetLevel());
+        Debug.Log("Hallo");
+        StartCoroutine(LoadNextLevel());
+    }
+
+    private IEnumerator LoadNextLevel()
+    {
+        // Ensure that GameCore is the active scene
+        if (SceneManager.GetActiveScene().name != "GameCore")
+        {
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName("GameCore"));
+        }
+
+        // Unload current level
+        AsyncOperation asyncUnload = SceneManager.UnloadSceneAsync(currentLevel.data.sceneName);
+        while (!asyncUnload.isDone) { yield return null; }
+
+        // Load next level
+        int nextIndex = _LevelProgression.levels.IndexOf(currentLevel.data)+1;
+        if (nextIndex >= _LevelProgression.levels.Count)
+        {
+            nextIndex = 0;
+        }
+        Debug.Log($"{name}: Attempting to load scene \"{_LevelProgression.levels[nextIndex].sceneName}\"");
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(_LevelProgression.levels[nextIndex].sceneName, LoadSceneMode.Additive);
+        while (!asyncLoad.isDone) { yield return null; }
+
+        GetCurrentLevel();
     }
 }

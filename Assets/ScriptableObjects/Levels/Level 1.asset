@@ -12,7 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f0b46512f9cd36498693b136cad4bcb, type: 3}
   m_Name: Level 1
   m_EditorClassIdentifier: Assembly-CSharp::Level
-  id: 1
-  length: 60
-  introTimeline: {fileID: 0}
-  outroTimeline: {fileID: 0}
+  sceneName: Level1
