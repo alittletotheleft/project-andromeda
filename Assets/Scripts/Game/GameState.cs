@@ -17,4 +17,9 @@ public class GameState : ScriptableObject
     public int temperature;
     public int oxygen;
     public bool isGameRunning;
+
+    public void Initialize()
+    {
+        isGameRunning = false;
+    }
 }

@@ -57,6 +57,8 @@ public class Level1Manager : LevelManager
 
     private void SpawnAsteroid()
     {
+        if (!_GameState.isGameRunning) return;
+        
         if (asteroidCount >= asteroidMaxCount)
         {
             _LevelComplete.Invoke();
@@ -70,6 +72,8 @@ public class Level1Manager : LevelManager
 
     public void OnAsteroidHit()
     {
+        if (!_GameState.isGameRunning) return;
+        
         lives--;
         if (lives <= 0)
         {
@@ -81,6 +85,7 @@ public class Level1Manager : LevelManager
 
     public void OnAsteroidDodge()
     {
+        if (!_GameState.isGameRunning) return;
         SpawnAsteroid();
     }
 }
