@@ -1,17 +1,22 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class SteeringWheel : MonoBehaviour, IActivateable,
-    IPointerDownHandler, IDragHandler, IPointerUpHandler
+    IPointerDownHandler, IDragHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
+    [SerializeField] private GameObject wheelModel;
     [SerializeField] private float maxTurnAngle = 120.0f;
     [SerializeField] private float centerSpeed = 100.0f;
     private float currentTurnAngle;
     private bool isActivated;
     private bool isDragging;
+    private bool isHovering;
     private Plane wheelPlane;
-    private Vector3 previousDirection;
+    // private Vector3 previousDirection;
+    private Vector2 previousDirection;
+    public float NormalizedSteering => Mathf.Clamp(currentTurnAngle / maxTurnAngle, -1f, 1f);
 
     private void Start()
     {
@@ -21,13 +26,10 @@ public class SteeringWheel : MonoBehaviour, IActivateable,
 
     private void Update()
     {
-        // transform.localRotation = Quaternion.AngleAxis(turnAngle, Vector3.forward);
-        // if (!isActivated) return;
-
         if (!isDragging && !Mathf.Approximately(currentTurnAngle, 0f))
         {
             currentTurnAngle = Mathf.MoveTowards(currentTurnAngle, 0f, centerSpeed * Time.deltaTime);
-            transform.localRotation = Quaternion.Euler(0f, 0f, currentTurnAngle);
+            Rotate();
         }
     }
 
@@ -36,77 +38,79 @@ public class SteeringWheel : MonoBehaviour, IActivateable,
         return currentTurnAngle;
     }
 
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        isHovering = true;
+        // Debug.Log($"{name}: Some mouse hovering over.");
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        isHovering = false;
+        // Debug.Log($"{name}: Some mouse stopped hovering over.");
+    }
+
     public void OnPointerDown(PointerEventData eventData)
     {
-        Debug.Log($"{name}: Some mouse button down.");
-
         if (eventData.button != PointerEventData.InputButton.Left) return;
+        if (!isHovering) return;
 
-        Debug.Log($"{name}: Left button down.");
-        wheelPlane = new Plane(transform.forward, transform.position);
-        if (TryGetPointOnWheelPlane(eventData, out Vector3 hitPoint))
+        if (TryGetScreenDirection(eventData, out Vector2 direction))
         {
             isDragging = true;
-            previousDirection = (hitPoint - transform.position).normalized;
+            previousDirection = direction;
         }
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        Debug.Log("Meow");
-
         if (!isActivated || !isDragging) return;
 
-        Debug.Log("Woof");
+        // Debug.Log("Meow");
 
-        if (TryGetPointOnWheelPlane(eventData, out Vector3 hitPoint))
+        if (TryGetScreenDirection(eventData, out Vector2 direction))
         {
-            Vector3 currentDirection = (hitPoint - transform.position).normalized;
-            if (currentDirection.magnitude > 0.0001f && previousDirection.magnitude > 0.0001f)
-            {
-                float deltaAngle = Vector3.SignedAngle(previousDirection, currentDirection, transform.forward);
-                currentTurnAngle = Mathf.Clamp(currentTurnAngle + deltaAngle, -maxTurnAngle, maxTurnAngle);
-                transform.localRotation = Quaternion.Euler(0f, 0f, currentTurnAngle);
-            }
-            previousDirection = currentDirection;
+            float deltaAngle = Vector2.SignedAngle(previousDirection, direction);
+            currentTurnAngle = Mathf.Clamp(currentTurnAngle - deltaAngle, -maxTurnAngle, maxTurnAngle);
+            Rotate();
+            previousDirection = direction;
         }
-        // Vector3 wheelPoint = mainCamera.WorldToScreenPoint(transform.position);
-        // Vector2 direction = Mouse.current.position.ReadValue() - (Vector2)wheelPoint;
-        // float mouseAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        // float angleDelta = Mathf.DeltaAngle(previousMouseAngle, mouseAngle);
-        // turnAngle = Mathf.Clamp(turnAngle - angleDelta, -maxTurnAngle, maxTurnAngle);
-        // previousMouseAngle = currentMouseAngle;
-        // Debug.Log($"{name} turnAngle: {turnAngle}");
 
-        // Plane plane = new Plane(transform.forward, transform.position);
+        Debug.Log($"{name}: currentTurnAngle: {currentTurnAngle}");
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
-
-        Debug.Log($"{name}: Left button up.");
         isDragging = false;
     }
 
-    private bool TryGetPointOnWheelPlane(PointerEventData eventData, out Vector3 hitPoint)
+    private bool TryGetScreenDirection(PointerEventData eventData, out Vector2 direction)
     {
-        Camera rayCamera = eventData.pressEventCamera;
-        if (rayCamera == null)
+        Camera camera = eventData.pressEventCamera;
+        if (camera == null)
         {
-            hitPoint = Vector3.zero;
+            direction = Vector2.zero;
             return false;
         }
 
-        Ray ray = rayCamera.ScreenPointToRay(eventData.position);
-        if (wheelPlane.Raycast(ray, out float enterDistance))
+        Vector3 wheelScreenCenter = camera.WorldToScreenPoint(transform.position);
+        Vector2 delta = eventData.position - (Vector2)wheelScreenCenter;
+
+        if (delta.sqrMagnitude < 25f)
         {
-            hitPoint = ray.GetPoint(enterDistance);
-            return true;
+            direction = Vector2.zero;
+            return false;
         }
 
-        hitPoint = Vector3.zero;
-        return false;
+        direction = delta.normalized;
+        return true;
+    }
+
+    private void Rotate()
+    {
+        // wheelModel.transform.localRotation = Quaternion.Euler(0f, 0f, currentTurnAngle);
+        transform.localRotation = Quaternion.Euler(0f, 0f, -currentTurnAngle);
     }
 
     public void Activate() { isActivated = true; }
