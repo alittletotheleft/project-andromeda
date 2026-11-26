@@ -13,12 +13,10 @@ public class SteeringWheel : MonoBehaviour, IActivateable,
     private bool isActivated;
     private bool isDragging;
     private bool isHovering;
-    private Plane wheelPlane;
-    // private Vector3 previousDirection;
     private Vector2 previousDirection;
     public float NormalizedSteering => Mathf.Clamp(currentTurnAngle / maxTurnAngle, -1f, 1f);
 
-    private void Start()
+    private void Awake()
     {
         currentTurnAngle = 0.0f;
         isActivated = false;
@@ -31,6 +29,7 @@ public class SteeringWheel : MonoBehaviour, IActivateable,
             currentTurnAngle = Mathf.MoveTowards(currentTurnAngle, 0f, centerSpeed * Time.deltaTime);
             Rotate();
         }
+        Debug.Log($"{name}: isActivated: {isActivated}, isHovering: {isHovering}, isDragging: {isDragging}");
     }
 
     public float GetTurnAngle()
@@ -66,7 +65,7 @@ public class SteeringWheel : MonoBehaviour, IActivateable,
     {
         if (!isActivated || !isDragging) return;
 
-        // Debug.Log("Meow");
+        Debug.Log("Meow");
 
         if (TryGetScreenDirection(eventData, out Vector2 direction))
         {
