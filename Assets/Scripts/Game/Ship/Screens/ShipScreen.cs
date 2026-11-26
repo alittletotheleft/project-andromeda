@@ -14,7 +14,7 @@ public class ShipScreen : MonoBehaviour
     public void Clear()
     {
         if (transform.childCount == 0) return;
-        Debug.Log($"{name}: {transform.childCount}");
+        // Debug.Log($"{name}: {transform.childCount}");
         
         int index;
         for (index = transform.childCount; index > 0; index--)

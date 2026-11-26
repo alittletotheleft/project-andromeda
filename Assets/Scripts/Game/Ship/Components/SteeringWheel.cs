@@ -67,7 +67,7 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
     {
         if (!isActivated || !isDragging) return;
 
-        Debug.Log("Meow");
+        // Debug.Log("Meow");
 
         if (TryGetScreenDirection(eventData, out Vector2 direction))
         {

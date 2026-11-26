@@ -27,7 +27,7 @@ public class PlayerMovement : MonoBehaviour
         euler.y = Mathf.Clamp(euler.y, startRotation - rotateClamp, startRotation + rotateClamp);
         rotation.eulerAngles = euler;
         transform.rotation = rotation;
-        Debug.Log($"rotation: ${rotation}, euler: ${euler}");
+        // Debug.Log($"rotation: ${rotation}, euler: ${euler}");
     }
 
     public void Look(InputAction.CallbackContext context)

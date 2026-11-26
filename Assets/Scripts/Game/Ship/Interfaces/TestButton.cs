@@ -16,6 +16,6 @@ public class TestButton : MonoBehaviour
     private void OnClick()
     {
         levelComplete.Invoke();
-        Debug.Log("Test");
+        // Debug.Log("Test");
     }
 }
