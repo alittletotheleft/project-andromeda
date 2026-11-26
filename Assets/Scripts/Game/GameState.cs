@@ -16,4 +16,5 @@ public class GameState : ScriptableObject
     public int fuel;
     public int temperature;
     public int oxygen;
+    public bool isGameRunning;
 }
