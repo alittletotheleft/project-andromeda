@@ -3,23 +3,22 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
-public class SteeringWheel : MonoBehaviour, IActivateable,
-    IPointerDownHandler, IDragHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
+public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler, 
+    IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private GameObject wheelModel;
     [SerializeField] private float maxTurnAngle = 120.0f;
     [SerializeField] private float centerSpeed = 100.0f;
     private float currentTurnAngle;
-    private bool isActivated;
     private bool isDragging;
     private bool isHovering;
     private Vector2 previousDirection;
     public float NormalizedSteering => Mathf.Clamp(currentTurnAngle / maxTurnAngle, -1f, 1f);
 
-    private void Awake()
+    public override void Awake()
     {
+        base.Awake();
         currentTurnAngle = 0.0f;
-        isActivated = false;
     }
 
     private void Update()
@@ -29,7 +28,7 @@ public class SteeringWheel : MonoBehaviour, IActivateable,
             currentTurnAngle = Mathf.MoveTowards(currentTurnAngle, 0f, centerSpeed * Time.deltaTime);
             Rotate();
         }
-        Debug.Log($"{name}: isActivated: {isActivated}, isHovering: {isHovering}, isDragging: {isDragging}");
+        // Debug.Log($"{name}: isActivated: {isActivated}, isHovering: {isHovering}, isDragging: {isDragging}");
     }
 
     public float GetTurnAngle()
@@ -37,16 +36,19 @@ public class SteeringWheel : MonoBehaviour, IActivateable,
         return currentTurnAngle;
     }
 
+    public float GetNormalizedTurnAngle()
+    {
+        return currentTurnAngle/maxTurnAngle;
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         isHovering = true;
-        // Debug.Log($"{name}: Some mouse hovering over.");
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         isHovering = false;
-        // Debug.Log($"{name}: Some mouse stopped hovering over.");
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -75,7 +77,7 @@ public class SteeringWheel : MonoBehaviour, IActivateable,
             previousDirection = direction;
         }
 
-        Debug.Log($"{name}: currentTurnAngle: {currentTurnAngle}");
+        // Debug.Log($"{name}: currentTurnAngle: {currentTurnAngle}");
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -111,9 +113,4 @@ public class SteeringWheel : MonoBehaviour, IActivateable,
         // wheelModel.transform.localRotation = Quaternion.Euler(0f, 0f, currentTurnAngle);
         transform.localRotation = Quaternion.Euler(0f, 0f, -currentTurnAngle);
     }
-
-    public void Activate() { isActivated = true; }
-    public void Deactivate() { isActivated = false; }
-
-
 }
