@@ -211,7 +211,7 @@ MonoBehaviour:
   introScene: {fileID: 11400000, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
   outroScene: {fileID: 11400000, guid: 2abf4a8e5a53e0d4e95d41c1451f1b0a, type: 2}
   lives: 3
-  asteroidMaxCount: 12
+  asteroidMaxCount: 20
 --- !u!114 &716928267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -317,6 +317,9 @@ MonoBehaviour:
   asteroidSpawnPoint: {fileID: 592631642}
   asteroidMoveSpeedRange: {x: 45, y: 100}
   asteroidSpawnXOffset: 5
+  baseFlipChance: 0.5
+  flipChanceClamp: {x: 0.1, y: 0.9}
+  flipChancePunish: 0.15
 --- !u!1001 &4788441496671295680
 PrefabInstance:
   m_ObjectHideFlags: 0
