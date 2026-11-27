@@ -283,7 +283,8 @@ MonoBehaviour:
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
   _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
   hackedInterface: {fileID: 0}
-  asteroidNavigationInterface: {fileID: 5818618228240128855, guid: e296034143aa307408ccae0820f11538, type: 3}
+  asteroidWarningInterface: {fileID: 5818618228240128855, guid: e296034143aa307408ccae0820f11538, type: 3}
+  asteroidNavigationInterface: {fileID: 5818618228240128855, guid: fa6c44d71ee4fb746af9e9afa0843590, type: 3}
   shipFuelInterface: {fileID: 5818618228240128855, guid: cab46a23664ee254f97ed04a15705349, type: 3}
   _AsteroidManager: {fileID: 1772728550}
   _LevelComplete: {fileID: 11400000, guid: a9f35094929024243bca7e1cc60f0759, type: 2}
@@ -474,8 +475,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff89bb7eb8bd7874f95aba29fcfffbeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AsteroidManager
-  asteroid: {fileID: 2754456244852735579, guid: 90384d9cf70391b4a93f65f946565a56, type: 3}
+  asteroid: {fileID: 2754456244852735579, guid: 18f71cd8129c9264d9446eaa96d6b6e8, type: 3}
   asteroidSpawnPoint: {fileID: 592631642}
+  spawnXOffset: 2
 --- !u!1001 &4788441496671295680
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -6,21 +6,19 @@ public class Level1Manager : LevelManager
 {
     [Header("Interfaces")]
     [SerializeField] private GameObject hackedInterface;
+    [SerializeField] private GameObject asteroidWarningInterface;
     [SerializeField] private GameObject asteroidNavigationInterface;
     [SerializeField] private GameObject shipFuelInterface;
     private SteeringWheel steeringWheel;
 
     [Header("Level Configurations")]
     [SerializeField] private AsteroidManager _AsteroidManager;
-    // [SerializeField] private VoidEvent _AsteroidHit;
-    // [SerializeField] private VoidEvent _AsteroidDodge;
     [SerializeField] private VoidEvent _LevelComplete;
     [SerializeField] private VoidEvent _GameOver;
     [SerializeField] private TimelineAsset introScene;
     [SerializeField] private TimelineAsset outroScene;
     [SerializeField] private int lives = 3;
     [SerializeField] private int asteroidMaxCount = 8;
-    // [SerializeField] private float asteroidTiltStrength = 10.0f;
 
     private Asteroid currentAsteroid;
     private int asteroidCount;
@@ -28,14 +26,13 @@ public class Level1Manager : LevelManager
     public override void StartLevel()
     {
         _ShipScreens.navigationScreen.Load(asteroidNavigationInterface);
-        _ShipScreens.fuelScreen.Load(shipFuelInterface);
+        _ShipScreens.fuelScreen.Load(asteroidWarningInterface);
         steeringWheel = _ShipComponents.steeringWheel;
         steeringWheel.Activate();
 
         currentAsteroid = null;
         asteroidCount = 0;
 
-        // StartCoroutine(StartAsteroids());
         SpawnAsteroid();
     }
 
