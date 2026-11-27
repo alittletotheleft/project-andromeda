@@ -477,7 +477,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AsteroidManager
   asteroid: {fileID: 2754456244852735579, guid: 18f71cd8129c9264d9446eaa96d6b6e8, type: 3}
   asteroidSpawnPoint: {fileID: 592631642}
-  spawnXOffset: 2
+  spawnXOffset: 8
 --- !u!1001 &4788441496671295680
 PrefabInstance:
   m_ObjectHideFlags: 0

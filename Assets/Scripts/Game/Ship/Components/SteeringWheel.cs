@@ -3,17 +3,18 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
-public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler, 
+public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
     IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
+    [SerializeField] private SteeringWheelEvent _OnSteeringWheelChanged;
     [SerializeField] private GameObject wheelModel;
     [SerializeField] private float maxTurnAngle = 120.0f;
     [SerializeField] private float centerSpeed = 100.0f;
     private float currentTurnAngle;
+    private float lastTurnAngle;
     private bool isDragging;
     private bool isHovering;
     private Vector2 previousDirection;
-    public float NormalizedSteering => Mathf.Clamp(currentTurnAngle / maxTurnAngle, -1f, 1f);
 
     public override void Awake()
     {
@@ -27,8 +28,19 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
         {
             currentTurnAngle = Mathf.MoveTowards(currentTurnAngle, 0f, centerSpeed * Time.deltaTime);
             Rotate();
+            // Debug.Log($"{name}: {Mathf.Abs(currentTurnAngle - lastTurnAngle)}");
+            lastTurnAngle = currentTurnAngle;
         }
-        // Debug.Log($"{name}: isActivated: {isActivated}, isHovering: {isHovering}, isDragging: {isDragging}");
+        else
+        {
+            if (Mathf.Abs(currentTurnAngle - lastTurnAngle) > 0.0001f)
+            {
+                _OnSteeringWheelChanged.Invoke(new SteeringWheelOptions
+                {
+                    normalizedTurn = currentTurnAngle / maxTurnAngle
+                });
+            }
+        }
     }
 
     public float GetTurnAngle()
@@ -38,7 +50,7 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
 
     public float GetNormalizedTurnAngle()
     {
-        return currentTurnAngle/maxTurnAngle;
+        return currentTurnAngle / maxTurnAngle;
     }
 
     public void OnPointerEnter(PointerEventData eventData)

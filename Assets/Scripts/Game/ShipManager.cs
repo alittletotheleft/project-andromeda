@@ -14,6 +14,7 @@ public class ShipManager : MonoBehaviour
     [SerializeField] private ShipScreen menuScreen;
 
     [Header("Ship Components")]
+    [SerializeField] private Ship ship;
     [SerializeField] private SteeringWheel steeringWheel;
 
     public void InitializeShipData()
@@ -23,6 +24,7 @@ public class ShipManager : MonoBehaviour
         _ShipScreens.temperatureScreen = temperatureScreen;
         _ShipScreens.oxygenScreen = oxygenScreen;
         _ShipScreens.menuScreen = menuScreen;
+        _ShipComponents.ship = ship;
         _ShipComponents.steeringWheel = steeringWheel;
     }
 

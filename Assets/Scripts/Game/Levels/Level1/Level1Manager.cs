@@ -9,6 +9,7 @@ public class Level1Manager : LevelManager
     [SerializeField] private GameObject asteroidWarningInterface;
     [SerializeField] private GameObject asteroidNavigationInterface;
     [SerializeField] private GameObject shipFuelInterface;
+    private Ship ship;
     private SteeringWheel steeringWheel;
 
     [Header("Level Configurations")]
@@ -27,7 +28,10 @@ public class Level1Manager : LevelManager
     {
         _ShipScreens.navigationScreen.Load(asteroidNavigationInterface);
         _ShipScreens.fuelScreen.Load(asteroidWarningInterface);
+
+        ship = _ShipComponents.ship;
         steeringWheel = _ShipComponents.steeringWheel;
+        ship.Activate();
         steeringWheel.Activate();
 
         currentAsteroid = null;

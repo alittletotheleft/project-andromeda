@@ -16,7 +16,6 @@ public class Asteroid : MonoBehaviour
     private void Awake()
     {
         steeringWheel = _ShipComponents.steeringWheel;
-        
     }
 
     private void Start()
@@ -42,16 +41,17 @@ public class Asteroid : MonoBehaviour
     private void Update()
     {
         // Vector3 movement = new (tilt, 0f, -1f);
-        Vector3 movement = new(-steeringWheel.GetNormalizedTurnAngle(), 0f, -1f);
+        // Vector3 movement = new(-steeringWheel.GetNormalizedTurnAngle(), 0f, -1f);
+        Vector3 movement = Vector3.back;
         transform.Translate(movement * moveSpeed * Time.deltaTime);
 
-        Vector3 clamped = transform.position;
+        // Vector3 clamped = transform.position;
         // clamped.x = Mathf.Clamp(clamped.x, -maxXPosition, maxXPosition);
-        if (startingPosition.x < 0)
-            clamped.x = Mathf.Clamp(clamped.x, startingPosition.x, playerGap);
-        else
-            clamped.x = Mathf.Clamp(clamped.x, -playerGap, startingPosition.x);
-        transform.position = clamped;
+        // if (startingPosition.x < 0)
+        //     clamped.x = Mathf.Clamp(clamped.x, startingPosition.x, playerGap);
+        // else
+        //     clamped.x = Mathf.Clamp(clamped.x, -playerGap, startingPosition.x);
+        // transform.position = clamped;
 
         if (transform.position.z < 0f)
         {
@@ -72,6 +72,7 @@ public class Asteroid : MonoBehaviour
     private void DestroySelf()
     {
         // Play particles
+        gameObject.SetActive(false);
         Destroy(gameObject);
     }
 }
