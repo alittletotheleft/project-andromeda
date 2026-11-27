@@ -162,6 +162,15 @@ Packages/packages-lock.json linguist-generated
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
 
-*.ma linguist-vendored
-*.m linguist-vendored
-Assets/TextMesh?Pro/** linguist-generated
+# Exclude Unity serialized files from language statistics
+*.unity linguist-detectable=false
+*.prefab linguist-detectable=false
+*.asset linguist-detectable=false
+*.mat linguist-detectable=false
+*.meta linguist-detectable=false
+*.anim linguist-detectable=false
+*.controller linguist-detectable=false
+
+# If your repo has .m or .wl files flagged as Wolfram Language
+*.m linguist-detectable=false
+*.wl linguist-detectable=false
