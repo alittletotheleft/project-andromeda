@@ -10,6 +10,8 @@ public class Level1Manager : LevelManager
 
     public override void StartLevel()
     {
+        LoadMenuInterface();
+        
         _ShipScreens.navigationScreen.Load(asteroidNavigationInterface);
         _ShipScreens.fuelScreen.Load(shipFuelInterface);
         steeringWheel = _ShipComponents.steeringWheel;

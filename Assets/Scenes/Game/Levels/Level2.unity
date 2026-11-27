@@ -170,6 +170,7 @@ MonoBehaviour:
   testLevelInterfaceObject: {fileID: 3541844643950415847, guid: dd1a0a0fdb4e0cb428b627e94e9fb8cf, type: 3}
   topLeftScreenInterface: {fileID: 5818618228240128855, guid: cab46a23664ee254f97ed04a15705349, type: 3}
   topRightScreenInterface: {fileID: 5818618228240128855, guid: 44c1416038c08ee4485d48170bd15454, type: 3}
+  leftScreenInterface: {fileID: 3541844643950415847, guid: 4d7b13bd8dfa6584d8b241c936bf80d8, type: 3}
 --- !u!1001 &4788441496671295680
 PrefabInstance:
   m_ObjectHideFlags: 0

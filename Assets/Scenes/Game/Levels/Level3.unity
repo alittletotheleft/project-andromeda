@@ -167,7 +167,9 @@ MonoBehaviour:
   _GameState: {fileID: 11400000, guid: 0e80ad5ae84934f41add9d1847b70cb9, type: 2}
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
   _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
-  testLevelInterfaceObject: {fileID: 3541844643950415847, guid: b07aba45f51e670418b292040b9467f7, type: 3}
+  _MenuInterface: {fileID: 5065836677252012942, guid: 7674b31b005bde0479b12337004de500, type: 3}
+  temperatureInterface: {fileID: 3541844643950415847, guid: c890eccba7c02344785101f13b3d9ea0, type: 3}
+  oxygenInterface: {fileID: 3541844643950415847, guid: c1387bde11120404ab80c3e68c0339fe, type: 3}
 --- !u!1001 &4788441496671295680
 PrefabInstance:
   m_ObjectHideFlags: 0
