@@ -15,7 +15,6 @@ public class Ship : ShipComponent
     public void OnSteeringWheelChanged(SteeringWheelOptions options)
     {
         if (!isActivated) return;
-        Debug.Log("Meow");
         transform.Translate(Vector3.right * options.normalizedTurn * moveSpeed * Time.deltaTime);
         Vector3 clamped = transform.position;
         clamped.x = Mathf.Clamp(clamped.x, -maxXPosition, maxXPosition);

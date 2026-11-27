@@ -6,26 +6,37 @@ public class AsteroidManager : MonoBehaviour
 {
     [SerializeField] private GameObject asteroid;
     [SerializeField] private Transform asteroidSpawnPoint;
-    [SerializeField] private float spawnXOffset = 5f;
 
-    public GameObject SpawnAsteroid()
+    [Header("Asteroid Properties")]
+    [SerializeField] private Vector2 asteroidMoveSpeedRange = new(10f, 30f);
+    [SerializeField] private float asteroidSpawnXOffset = 5f;
+
+    public void SpawnAsteroid(float normalizedCount)
     {
-        GameObject newAsteroid = Instantiate(asteroid);
-        // newAsteroid.transform.position = asteroidSpawnPoint.position;
+        Asteroid newAsteroid = Instantiate(asteroid).GetComponent<Asteroid>();
 
-        int place = Random.Range(0, 2);
-        if (place == 0)
-            newAsteroid.transform.position = new (
-                asteroidSpawnPoint.position.x + spawnXOffset,
+        Vector3 newPosition;
+        if (Random.Range(0, 2) == 0)
+        {
+            newPosition = new(
+                asteroidSpawnPoint.position.x + asteroidSpawnXOffset,
                 asteroidSpawnPoint.position.y,
                 asteroidSpawnPoint.position.z
             );
+        }
         else
-            newAsteroid.transform.position = new (
-                asteroidSpawnPoint.position.x - spawnXOffset,
+        {
+            newPosition = new(
+                asteroidSpawnPoint.position.x - asteroidSpawnXOffset,
                 asteroidSpawnPoint.position.y,
                 asteroidSpawnPoint.position.z
             );
-        return newAsteroid;
+        }
+
+        float newSpeed = Mathf.Lerp(
+            asteroidMoveSpeedRange.x, asteroidMoveSpeedRange.y, normalizedCount
+        );
+
+        newAsteroid.Initialize(newPosition, newSpeed);
     }
 }

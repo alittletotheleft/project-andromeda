@@ -28,7 +28,6 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
         {
             currentTurnAngle = Mathf.MoveTowards(currentTurnAngle, 0f, centerSpeed * Time.deltaTime);
             Rotate();
-            // Debug.Log($"{name}: {Mathf.Abs(currentTurnAngle - lastTurnAngle)}");
             lastTurnAngle = currentTurnAngle;
         }
         else
@@ -41,16 +40,6 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
                 });
             }
         }
-    }
-
-    public float GetTurnAngle()
-    {
-        return currentTurnAngle;
-    }
-
-    public float GetNormalizedTurnAngle()
-    {
-        return currentTurnAngle / maxTurnAngle;
     }
 
     public void OnPointerEnter(PointerEventData eventData)

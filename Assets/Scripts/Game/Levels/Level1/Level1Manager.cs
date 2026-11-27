@@ -66,9 +66,8 @@ public class Level1Manager : LevelManager
             return;
         }
 
-        GameObject asteroidObject = _AsteroidManager.SpawnAsteroid();
-        currentAsteroid = asteroidObject.GetComponent<Asteroid>();
         asteroidCount++;
+        _AsteroidManager.SpawnAsteroid((asteroidCount-1f)/(asteroidMaxCount-1f));
     }
 
     public void OnAsteroidHit()
