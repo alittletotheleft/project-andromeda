@@ -8,6 +8,7 @@ TagManager:
   - LevelManager
   - Asteroid
   - ShipHitbox
+  - OxygenBar
   layers:
   - Default
   - TransparentFX
