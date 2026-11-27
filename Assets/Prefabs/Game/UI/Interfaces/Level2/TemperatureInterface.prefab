@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Input GPS navigation directions to initiate Ursa V journey to Planet Akwarion.\n\nWARNING: Navigation output must match GPS sequence to avoid navigation going off-course.\n\nStraying too far from navigation objective will trigger self-destruct protocols under the prejudical assumption that the Ursa V's systems have been compromised.\n\n\n "
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8a0593a6f65fa63448e732243414a15d, type: 2}
+  m_sharedMaterial: {fileID: -2298656916548856196, guid: 8a0593a6f65fa63448e732243414a15d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -92,8 +92,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 8.2
-  m_fontSizeBase: 8.2
+  m_fontSize: 7.6
+  m_fontSizeBase: 7.6
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -322,8 +322,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Objective: Project Andromeda '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8a0593a6f65fa63448e732243414a15d, type: 2}
+  m_sharedMaterial: {fileID: -2298656916548856196, guid: 8a0593a6f65fa63448e732243414a15d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -347,8 +347,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14
-  m_fontSizeBase: 14
+  m_fontSize: 11
+  m_fontSizeBase: 11
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

@@ -170,6 +170,8 @@ MonoBehaviour:
   _MenuInterface: {fileID: 5065836677252012942, guid: 7674b31b005bde0479b12337004de500, type: 3}
   temperatureInterface: {fileID: 3541844643950415847, guid: c890eccba7c02344785101f13b3d9ea0, type: 3}
   oxygenInterface: {fileID: 3541844643950415847, guid: c1387bde11120404ab80c3e68c0339fe, type: 3}
+  healthInterface: {fileID: 5818618228240128855, guid: 8a9619d513161a94da4140a6fd77776b, type: 3}
+  timerInterface: {fileID: 5818618228240128855, guid: a83152835e5ae7443816433b47e6d01d, type: 3}
 --- !u!1001 &4788441496671295680
 PrefabInstance:
   m_ObjectHideFlags: 0
