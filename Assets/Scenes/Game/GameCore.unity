@@ -475,6 +475,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8757820646994160846, guid: 9afc97ce1c45e764f80e6692246b4ef3, type: 3}
+      propertyPath: slot
+      value: 
+      objectReference: {fileID: 11400000, guid: 8e86f534212aa6941bf5c4af1ad164a6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -621,6 +625,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6520153342199101963, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
+      propertyPath: slot
+      value: 
+      objectReference: {fileID: 11400000, guid: 7fad159ecaf9a3d4d8c76ff5cc66ca5d, type: 2}
     - target: {fileID: 7639930890436551660, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
@@ -3119,7 +3127,7 @@ PlayableDirector:
   m_GameObject: {fileID: 1452930534}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 0}
+  m_PlayableAsset: {fileID: 11400000, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
   m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
@@ -4966,6 +4974,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8757820646994160846, guid: 9afc97ce1c45e764f80e6692246b4ef3, type: 3}
+      propertyPath: slot
+      value: 
+      objectReference: {fileID: 11400000, guid: 057f37df24a027545a67f569ed819ae8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41834,6 +41846,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6520153342199101963, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
+      propertyPath: slot
+      value: 
+      objectReference: {fileID: 11400000, guid: 5abb582297f1a95409a67a560a310af6, type: 2}
     - target: {fileID: 7639930890436551660, guid: d889c8b564fc8c648b5a6f111a5742ab, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1

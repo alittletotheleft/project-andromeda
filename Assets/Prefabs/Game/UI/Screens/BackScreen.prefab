@@ -115,3 +115,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 111498000e8878849a2433f932eaebb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipScreen
+  slot: {fileID: 11400000, guid: 8b5676c5902c8b24c88dc6c13d78acff, type: 2}

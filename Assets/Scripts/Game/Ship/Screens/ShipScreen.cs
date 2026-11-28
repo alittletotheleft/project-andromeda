@@ -2,8 +2,14 @@ using UnityEngine;
 
 public class ShipScreen : MonoBehaviour
 {
+    [SerializeField] private ShipScreenSlot slot;
     private ShipInterface currentInterface = null;
     
+    public void Awake()
+    {
+        slot.Initialize(this);
+    }
+
     public ShipInterface GetInterface()
     {
         return currentInterface;
@@ -12,7 +18,6 @@ public class ShipScreen : MonoBehaviour
     public void Clear()
     {
         if (transform.childCount == 0) return;
-        // Debug.Log($"{name}: {transform.childCount}");
         
         int index;
         for (index = transform.childCount; index > 0; index--)
@@ -23,6 +28,8 @@ public class ShipScreen : MonoBehaviour
     
     public ShipInterface Load(GameObject newInterface)
     {
+        if (newInterface == null) return null;
+        
         Clear();
 
         Canvas interfaceCanvas = newInterface.GetComponent<Canvas>();
