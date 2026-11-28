@@ -1,4 +1,4 @@
-using System;
+
 using UnityEngine;
 
 public class CatchZone : MonoBehaviour
@@ -7,12 +7,15 @@ public class CatchZone : MonoBehaviour
     [SerializeField] private float moveSpeed = 15f;    
     [SerializeField] private float gravity = 12f;      
     [SerializeField] private float maxVelocity = 10f;   
-    
     [Tooltip("The more the bouncier")]
     [SerializeField] private float bounceFactor = 0.3f; 
 
     [Header("Boundaries")]
     [SerializeField] private RectTransform oxygenBox;
+    
+    [Header("Target")]
+    [SerializeField] private RectTransform target;
+    public bool IsTargetInside { get; private set; } // for checking if target us caught
 
     private RectTransform catchZoneRect;
     private float currentVelocity;
@@ -33,16 +36,10 @@ public class CatchZone : MonoBehaviour
 
     void Update()
     {
-        if (isJumping)
-        {
-            currentVelocity += moveSpeed * Time.deltaTime;
-        }
-        else
-        {
-            ApplyGravity();
-        }
-
+        // apply either jump/move speed or gravity 
+        currentVelocity += ((isJumping) ? moveSpeed : gravity * -1) * Time.deltaTime;
         MoveAndClamp();
+        CheckTargetOverlap();
     }
     
     public void StartJump()
@@ -55,11 +52,7 @@ public class CatchZone : MonoBehaviour
         isJumping = false;
     }
 
-    private void ApplyGravity()
-    {
-        currentVelocity -= gravity * Time.deltaTime;
-    }
-
+    // physically move the thing
     private void MoveAndClamp()
     {
         currentVelocity = Mathf.Clamp(currentVelocity, -maxVelocity, maxVelocity);
@@ -87,5 +80,21 @@ public class CatchZone : MonoBehaviour
         }
 
         catchZoneRect.anchoredPosition = anchoredPos;
+    }
+    
+    private void CheckTargetOverlap()
+    {
+        if (target == null)
+        {
+            IsTargetInside = false;
+            return;
+        }
+        
+        float zoneHalf = catchZoneRect.rect.height * 0.5f;
+        float zoneMinY = catchZoneRect.anchoredPosition.y - zoneHalf;
+        float zoneMaxY = catchZoneRect.anchoredPosition.y + zoneHalf;
+
+        float targetCenterY = target.anchoredPosition.y;
+        IsTargetInside = targetCenterY >= zoneMinY && targetCenterY <= zoneMaxY;
     }
 }

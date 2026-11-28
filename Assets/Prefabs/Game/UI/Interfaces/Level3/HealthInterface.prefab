@@ -325,7 +325,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 6836090284031154139}
   m_HandleRect: {fileID: 0}
@@ -350,6 +350,7 @@ GameObject:
   - component: {fileID: 4898603603789419225}
   - component: {fileID: 5168775825696174535}
   - component: {fileID: 3993622291763877079}
+  - component: {fileID: 7828730102656115839}
   m_Layer: 5
   m_Name: HealthInterface
   m_TagString: Untagged
@@ -453,6 +454,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 568efaa31777c6a4999d38523a36b5fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipInterface
+--- !u!114 &7828730102656115839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5818618228240128855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f37257f4c190c124dbb35913a2c988c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::L3HealthManager
+  healthSlider: {fileID: 1630583740335795788}
+  maxHealth: 100
 --- !u!1 &7644703081583840340
 GameObject:
   m_ObjectHideFlags: 0

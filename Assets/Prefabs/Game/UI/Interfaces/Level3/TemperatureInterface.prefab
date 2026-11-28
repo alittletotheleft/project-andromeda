@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 1.9404, y: 0}
+  m_SizeDelta: {x: 3.8809, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &121962109364779787
 CanvasRenderer:
@@ -765,14 +765,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba057cf3dbe70d249836d2f0f776ace4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  refreshSpeed: 0.04
+  activateScreen: 1
   temperatureText: {fileID: 7460034042721515900}
   directionText: {fileID: 7074418006995129823}
   statusText: {fileID: 8534432324594598291}
   temperatureSlider: {fileID: 5008154455339222234}
-  activateScreen: 1
   initialTemperature: 25
-  refreshSize: 0.2
-  refreshDelay: 0.04
+  temperatureDecay: 0.2
 --- !u!1 &4548867063154643812
 GameObject:
   m_ObjectHideFlags: 0
@@ -1593,7 +1593,7 @@ MonoBehaviour:
   m_MinValue: -25
   m_MaxValue: 65
   m_WholeNumbers: 0
-  m_Value: 18
+  m_Value: 65
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
