@@ -400,6 +400,8 @@ MonoBehaviour:
   ship: {fileID: 956977479906814345}
   shipPositionClamp: {x: -50, y: 25}
   asteroid: {fileID: 4738902197022785879}
+  asteroidReal: {fileID: 1526794017973365243, guid: ba5f838cce4f776478a3cba100b8949f, type: 3}
+  asteroidFake: {fileID: -5312243175767511943, guid: e0a4a0f187229e745875d400fab14b0f, type: 3}
   asteroidPositionClamp: {x: -47, y: 25}
   vitalsBar: {fileID: 6048482308220476646}
 --- !u!114 &6229728541412114415
@@ -520,8 +522,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -20}
-  m_SizeDelta: {x: 35, y: 35}
+  m_AnchoredPosition: {x: 0, y: -10}
+  m_SizeDelta: {x: 60, y: 60}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &4971309335912802739
 CanvasRenderer:
@@ -551,7 +553,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -802766908306153559, guid: 260d95d32b23d284597d7863bc7747f3, type: 3}
+  m_Sprite: {fileID: 1526794017973365243, guid: ba5f838cce4f776478a3cba100b8949f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

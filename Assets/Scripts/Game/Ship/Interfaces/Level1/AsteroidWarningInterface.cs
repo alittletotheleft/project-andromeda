@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
+using Random = UnityEngine.Random;
 
 public class AsteroidWarningInterface : MonoBehaviour
 {
@@ -9,10 +10,10 @@ public class AsteroidWarningInterface : MonoBehaviour
     [SerializeField] private TMP_Text asteroidDistanceText;
     [SerializeField] private TMP_Text turnDirectionText;
 
-
     [Header("Text Properties")]
     [SerializeField] private float headerTextBlinkTime = 0.5f;
     [SerializeField] private float turnDirectionBlinkTime = 0.3f;
+    [SerializeField] private float turnDirectionFakeChance = 0.5f;
 
     private void OnEnable()
     {
@@ -39,10 +40,21 @@ public class AsteroidWarningInterface : MonoBehaviour
 
     public void OnAsteroidSpawn(AsteroidEventOptions options)
     {
-        if (options.normalizedPosition.normalized.x < 0f)
-            turnDirectionText.text = "TURN LEFT?";
+        if (Random.value < turnDirectionFakeChance)
+        {
+            if (options.normalizedPosition.normalized.x < 0f)
+                turnDirectionText.text = "TURN LEFT?";
+            else
+                turnDirectionText.text = "TURN RIGHT?";
+        }
         else
-            turnDirectionText.text = "TURN RIGHT?";
+        {
+            if (options.normalizedPosition.normalized.x < 0f)
+                turnDirectionText.text = "TURN RIGHT";
+            else
+                turnDirectionText.text = "TURN LEFT";
+        }
+
     }
 
     public void OnAsteroidMove(AsteroidEventOptions options)

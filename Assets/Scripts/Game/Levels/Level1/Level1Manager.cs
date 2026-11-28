@@ -74,7 +74,6 @@ public class Level1Manager : LevelManager
     {
         if (!_GameState.isGameRunning) return;
         
-        Debug.Log("Sun in an empty room");
         lives--;
         _ShipHit.Invoke(new ShipEventOptions{ normalizedHealth = (float)lives/maxLives });
         if (lives <= 0)
