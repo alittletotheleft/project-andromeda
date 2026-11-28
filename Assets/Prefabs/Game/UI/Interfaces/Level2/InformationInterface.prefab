@@ -151,7 +151,7 @@ GameObject:
   - component: {fileID: 5704969984805369219}
   - component: {fileID: -7588613121993935127}
   m_Layer: 5
-  m_Name: TemperatureInterface
+  m_Name: InformationInterface
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

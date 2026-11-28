@@ -168,11 +168,11 @@ MonoBehaviour:
   _GameState: {fileID: 11400000, guid: 0e80ad5ae84934f41add9d1847b70cb9, type: 2}
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
   _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
-  _MenuInterface: {fileID: 0}
-  testLevelInterfaceObject: {fileID: 3541844643950415847, guid: dd1a0a0fdb4e0cb428b627e94e9fb8cf, type: 3}
-  topLeftScreenInterface: {fileID: 5818618228240128855, guid: cab46a23664ee254f97ed04a15705349, type: 3}
-  topRightScreenInterface: {fileID: 5818618228240128855, guid: 44c1416038c08ee4485d48170bd15454, type: 3}
-  leftScreenInterface: {fileID: 3541844643950415847, guid: 4d7b13bd8dfa6584d8b241c936bf80d8, type: 3}
+  _MenuInterface: {fileID: 5065836677252012942, guid: 7674b31b005bde0479b12337004de500, type: 3}
+  navSequenceInterface: {fileID: 5818618228240128855, guid: cab46a23664ee254f97ed04a15705349, type: 3}
+  mapInterface: {fileID: 5818618228240128855, guid: 44c1416038c08ee4485d48170bd15454, type: 3}
+  missionDetailsInterface: {fileID: 3541844643950415847, guid: 4d7b13bd8dfa6584d8b241c936bf80d8, type: 3}
+  shipHealthInterface: {fileID: 3541844643950415847, guid: 2517086502ad65e4bbe2005333d1d1a1, type: 3}
 --- !u!114 &716928267
 MonoBehaviour:
   m_ObjectHideFlags: 0

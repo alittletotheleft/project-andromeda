@@ -9,6 +9,7 @@ TagManager:
   - Asteroid
   - ShipHitbox
   - OxygenBar
+  - SequenceGroup
   layers:
   - Default
   - TransparentFX
