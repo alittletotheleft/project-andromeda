@@ -204,7 +204,7 @@ MonoBehaviour:
   hackedInterface: {fileID: 0}
   asteroidWarningInterface: {fileID: 5818618228240128855, guid: e296034143aa307408ccae0820f11538, type: 3}
   asteroidNavigationInterface: {fileID: 5818618228240128855, guid: fa6c44d71ee4fb746af9e9afa0843590, type: 3}
-  shipFuelInterface: {fileID: 5818618228240128855, guid: cab46a23664ee254f97ed04a15705349, type: 3}
+  shipFuelInterface: {fileID: 5818618228240128855, guid: 898402f72ded81540a2efa33b51ac964, type: 3}
   _AsteroidManager: {fileID: 1772728550}
   _ShipHit: {fileID: 11400000, guid: 4528018fcdfaccb4882c0dc080414d7c, type: 2}
   _LevelComplete: {fileID: 11400000, guid: a9f35094929024243bca7e1cc60f0759, type: 2}
