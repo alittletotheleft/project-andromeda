@@ -34171,8 +34171,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7837b0f886e5aad449188fe4b52d0772, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid
-  _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
+  _AsteroidMove: {fileID: 11400000, guid: 6984b1409fe75c0409466118226e6717, type: 2}
   _AsteroidHit: {fileID: 11400000, guid: b9a7fe54d7e35a641ae5abe6ae101d35, type: 2}
   _AsteroidDodge: {fileID: 11400000, guid: 426f99abe356cd343ab179cb2b600edc, type: 2}
-  moveSpeed: 20
-  maxXPosition: 10

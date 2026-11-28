@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 592631641}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 100}
+  m_LocalPosition: {x: 0, y: 0, z: 200}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -206,12 +206,13 @@ MonoBehaviour:
   asteroidNavigationInterface: {fileID: 5818618228240128855, guid: fa6c44d71ee4fb746af9e9afa0843590, type: 3}
   shipFuelInterface: {fileID: 5818618228240128855, guid: cab46a23664ee254f97ed04a15705349, type: 3}
   _AsteroidManager: {fileID: 1772728550}
+  _ShipHit: {fileID: 11400000, guid: 4528018fcdfaccb4882c0dc080414d7c, type: 2}
   _LevelComplete: {fileID: 11400000, guid: a9f35094929024243bca7e1cc60f0759, type: 2}
   _GameOver: {fileID: 11400000, guid: 33cace646161aba4ab0b9b962851920f, type: 2}
   introScene: {fileID: 11400000, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
   outroScene: {fileID: 11400000, guid: 2abf4a8e5a53e0d4e95d41c1451f1b0a, type: 2}
-  lives: 3
-  asteroidMaxCount: 20
+  maxLives: 3
+  asteroidMaxCount: 30
 --- !u!114 &716928267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,9 +314,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff89bb7eb8bd7874f95aba29fcfffbeb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AsteroidManager
+  _AsteroidSpawn: {fileID: 11400000, guid: 052d16e5df022254b8ffd4d33844eb5f, type: 2}
   asteroid: {fileID: 2754456244852735579, guid: 18f71cd8129c9264d9446eaa96d6b6e8, type: 3}
   asteroidSpawnPoint: {fileID: 592631642}
-  asteroidMoveSpeedRange: {x: 45, y: 100}
+  asteroidMoveSpeedRange: {x: 60, y: 200}
   asteroidSpawnXOffset: 5
   baseFlipChance: 0.5
   flipChanceClamp: {x: 0.1, y: 0.9}

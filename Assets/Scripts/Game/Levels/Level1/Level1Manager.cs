@@ -14,14 +14,14 @@ public class Level1Manager : LevelManager
 
     [Header("Level Configurations")]
     [SerializeField] private AsteroidManager _AsteroidManager;
+    [SerializeField] private ShipEvent _ShipHit;
     [SerializeField] private VoidEvent _LevelComplete;
     [SerializeField] private VoidEvent _GameOver;
     [SerializeField] private TimelineAsset introScene;
     [SerializeField] private TimelineAsset outroScene;
-    [SerializeField] private int lives = 3;
+    [SerializeField] private int maxLives = 3;
+    private int lives;
     [SerializeField] private int asteroidMaxCount = 8;
-
-    private Asteroid currentAsteroid;
     private int asteroidCount;
 
     public override void StartLevel()
@@ -34,8 +34,8 @@ public class Level1Manager : LevelManager
         ship.Activate();
         steeringWheel.Activate();
 
-        currentAsteroid = null;
         asteroidCount = 0;
+        lives = maxLives;
 
         SpawnAsteroid();
     }
@@ -74,7 +74,9 @@ public class Level1Manager : LevelManager
     {
         if (!_GameState.isGameRunning) return;
         
+        Debug.Log("Sun in an empty room");
         lives--;
+        _ShipHit.Invoke(new ShipEventOptions{ normalizedHealth = (float)lives/maxLives });
         if (lives <= 0)
         {
             _GameOver.Invoke();

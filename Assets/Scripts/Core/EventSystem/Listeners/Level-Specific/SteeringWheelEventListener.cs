@@ -1,4 +1,4 @@
 using System;
 using UnityEngine;
 
-public class SteeringWheelEventListener : ParamEventListener<SteeringWheelOptions> { }
+public class SteeringWheelEventListener : ParamEventListener<SteeringWheelEventOptions> { }

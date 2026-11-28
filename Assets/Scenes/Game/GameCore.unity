@@ -1842,7 +1842,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08871e59ce757db4daf28c8a1d087022, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteeringWheel
-  _OnSteeringWheelChanged: {fileID: 11400000, guid: 3c9f44575016191448d99bd28f867123, type: 2}
+  _SteeringWheelChanged: {fileID: 11400000, guid: 3c9f44575016191448d99bd28f867123, type: 2}
   wheelModel: {fileID: 4418963429663164246}
   maxTurnAngle: 120
   centerSpeed: 250
@@ -41820,6 +41820,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 369426091b5c10d4d92c1a52dcf18e57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ship
+  _ShipMove: {fileID: 11400000, guid: efe14abdedb468849b0fb8e244e5c130, type: 2}
   moveSpeed: 30
   maxXPosition: 6
 --- !u!114 &7904556490293608102

@@ -4,6 +4,7 @@ using Random = UnityEngine.Random;
 
 public class AsteroidManager : MonoBehaviour
 {
+    [SerializeField] private AsteroidEvent _AsteroidSpawn;
     [SerializeField] private GameObject asteroid;
     [SerializeField] private Transform asteroidSpawnPoint;
 
@@ -60,5 +61,8 @@ public class AsteroidManager : MonoBehaviour
         );
 
         newAsteroid.Initialize(newPosition, newSpeed);
+        Vector3 normalizedPosition = newPosition;
+        normalizedPosition.x = newPosition.x / asteroidSpawnXOffset;
+        _AsteroidSpawn.Invoke(new AsteroidEventOptions { normalizedPosition = normalizedPosition });
     }
 }

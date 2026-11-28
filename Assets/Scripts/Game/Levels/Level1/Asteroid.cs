@@ -3,6 +3,7 @@ using Random = UnityEngine.Random;
 
 public class Asteroid : MonoBehaviour
 {
+    [SerializeField] private AsteroidEvent _AsteroidMove;
     [SerializeField] private VoidEvent _AsteroidHit;
     [SerializeField] private VoidEvent _AsteroidDodge;
     private float moveSpeed = 0f;
@@ -13,10 +14,10 @@ public class Asteroid : MonoBehaviour
         moveSpeed = _moveSpeed;
     }
 
-    // This is really stupid
     private void Update()
     {
         transform.Translate(Vector3.back * moveSpeed * Time.deltaTime);
+        _AsteroidMove.Invoke(new AsteroidEventOptions { position = transform.position });
 
         if (transform.position.z < 0f)
         {

@@ -6,7 +6,7 @@ using UnityEngine.InputSystem.Controls;
 public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
     IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
-    [SerializeField] private SteeringWheelEvent _OnSteeringWheelChanged;
+    [SerializeField] private SteeringWheelEvent _SteeringWheelChanged;
     [SerializeField] private GameObject wheelModel;
     [SerializeField] private float maxTurnAngle = 120.0f;
     [SerializeField] private float centerSpeed = 100.0f;
@@ -34,7 +34,7 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
         {
             if (Mathf.Abs(currentTurnAngle - lastTurnAngle) > 0.0001f)
             {
-                _OnSteeringWheelChanged.Invoke(new SteeringWheelOptions
+                _SteeringWheelChanged.Invoke(new SteeringWheelEventOptions
                 {
                     normalizedTurn = currentTurnAngle / maxTurnAngle
                 });

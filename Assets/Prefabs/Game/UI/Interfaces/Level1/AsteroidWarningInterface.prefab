@@ -252,7 +252,9 @@ GameObject:
   - component: {fileID: 6068127458429437287}
   - component: {fileID: 4898603603789419225}
   - component: {fileID: 5168775825696174535}
-  - component: {fileID: 3436860088844567199}
+  - component: {fileID: 2321357889152581333}
+  - component: {fileID: 2068381090571601231}
+  - component: {fileID: 7600347444228524348}
   m_Layer: 5
   m_Name: AsteroidWarningInterface
   m_TagString: Untagged
@@ -344,7 +346,7 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &3436860088844567199
+--- !u!114 &2321357889152581333
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -353,9 +355,70 @@ MonoBehaviour:
   m_GameObject: {fileID: 5818618228240128855}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 568efaa31777c6a4999d38523a36b5fe, type: 3}
+  m_Script: {fileID: 11500000, guid: eab69a213acc6544fad4d120d3506a02, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipInterface
+  m_EditorClassIdentifier: Assembly-CSharp::AsteroidWarningInterface
+  headerText: {fileID: 5935478240387515541}
+  asteroidDistanceText: {fileID: 6331033608543182356}
+  turnDirectionText: {fileID: 8074659346962584560}
+  headerTextBlinkTime: 0.5
+  turnDirectionBlinkTime: 0.3
+--- !u!114 &2068381090571601231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5818618228240128855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd38fb76809c075468675b48ffc52fa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AsteroidEventListener
+  _event: {fileID: 11400000, guid: 052d16e5df022254b8ffd4d33844eb5f, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2321357889152581333}
+        m_TargetAssemblyTypeName: AsteroidWarningInterface, Assembly-CSharp
+        m_MethodName: OnAsteroidSpawn
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &7600347444228524348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5818618228240128855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd38fb76809c075468675b48ffc52fa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AsteroidEventListener
+  _event: {fileID: 11400000, guid: 6984b1409fe75c0409466118226e6717, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2321357889152581333}
+        m_TargetAssemblyTypeName: AsteroidWarningInterface, Assembly-CSharp
+        m_MethodName: OnAsteroidMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7644703081583840340
 GameObject:
   m_ObjectHideFlags: 0
@@ -473,7 +536,7 @@ GameObject:
   - component: {fileID: 8250149618812087961}
   - component: {fileID: 6331033608543182356}
   m_Layer: 5
-  m_Name: Approaching
+  m_Name: AsteroidDistance
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -610,7 +673,7 @@ GameObject:
   - component: {fileID: 545633720255147803}
   - component: {fileID: 8074659346962584560}
   m_Layer: 5
-  m_Name: Turn
+  m_Name: TurnDirection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

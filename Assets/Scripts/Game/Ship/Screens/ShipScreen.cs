@@ -1,6 +1,4 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ShipScreen : MonoBehaviour
 {
@@ -35,7 +33,4 @@ public class ShipScreen : MonoBehaviour
         currentInterface = screen.GetComponent<ShipInterface>();
         return currentInterface;
     }
-
-    public void Activate() { }
-    public void Deactivate() { }
 }
