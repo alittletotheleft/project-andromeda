@@ -23,24 +23,16 @@ public class Level3Manager : LevelManager
     private OxygenManager _OxygenManager;
     private TimerManager _TimerManager;
 
-    public void Awake()
-    {
-        // Left empty - components are fetched after Load() in StartLevel()
-    }
-
     public void Update()
     {
-        // Don't run checks if level is already over or screens aren't loaded yet
         if (levelEnded || _TimerManager == null) return;
-
-        // 1. Instant game-over checks (every frame)
         if (_TimerManager.IsTimeOver() || _TemepratureManager.IsDead() || _OxygenManager.IsDead())
         {
             EndLevel();
             return;
         }
 
-        // 2. Periodic damage tick (every X seconds)
+        // damage tick
         damageTimer += Time.deltaTime;
         if (damageTimer >= damageInterval)
         {
@@ -55,22 +47,30 @@ public class Level3Manager : LevelManager
         // If you are seeing this, yes I vibed this because someone
         // decided to use prefabs to pass the fields which makes communciatoion between objects
         // impossible
-        // I have deicded to keep the comments as a scarringse;
+        // I have deicded to keep the comments as a scarrings;
         damageTimer = 0f;
-
+        
         LoadMenuInterface();
+        LoadScreens();
+        FetchComponents();
+        StartScreens();
+    }
+
+    private void LoadScreens()
+    {
         _ShipScreens.temperatureScreen.Load(temperatureInterface);
         _ShipScreens.oxygenScreen.Load(oxygenInterface);
         _ShipScreens.fuelScreen.Load(healthInterface);
         _ShipScreens.navigationScreen.Load(timerInterface);
+    }
 
+    private void FetchComponents()
+    {
         // Fetch components from the newly spawned screen instances
         _TemepratureManager = _ShipScreens.temperatureScreen.GetComponentInChildren<TemepratureManager>();
         _OxygenManager      = _ShipScreens.oxygenScreen.GetComponentInChildren<OxygenManager>();
         _HealthManager      = _ShipScreens.fuelScreen.GetComponentInChildren<L3HealthManager>();
         _TimerManager       = _ShipScreens.navigationScreen.GetComponentInChildren<TimerManager>();
-
-        StartScreens();
     }
     
     private void StartScreens()
