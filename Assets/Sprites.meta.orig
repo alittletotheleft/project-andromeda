@@ -1,5 +1,9 @@
 fileFormatVersion: 2
-guid: d01b4699e35f1d344892d9d1f3b500a1
+<<<<<<< HEAD
+guid: d3cbcd13b8e0d8947bbe0d67485095ae
+=======
+guid: 759fcd032cdbf914fbb228c5248c35cf
+>>>>>>> feat/minigames
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

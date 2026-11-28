@@ -162,6 +162,7 @@ GameObject:
   - component: {fileID: 716928266}
   - component: {fileID: 716928268}
   - component: {fileID: 716928267}
+  - component: {fileID: 716928269}
   m_Layer: 0
   m_Name: Level1Manager
   m_TagString: LevelManager
@@ -201,6 +202,7 @@ MonoBehaviour:
   _GameState: {fileID: 11400000, guid: 0e80ad5ae84934f41add9d1847b70cb9, type: 2}
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
   _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
+  _MenuInterface: {fileID: 5065836677252012942, guid: 7674b31b005bde0479b12337004de500, type: 3}
   hackedInterface: {fileID: 0}
   asteroidWarningInterface: {fileID: 5818618228240128855, guid: e296034143aa307408ccae0820f11538, type: 3}
   asteroidNavigationInterface: {fileID: 5818618228240128855, guid: fa6c44d71ee4fb746af9e9afa0843590, type: 3}
@@ -260,6 +262,34 @@ MonoBehaviour:
       - m_Target: {fileID: 716928266}
         m_TargetAssemblyTypeName: Level1Manager, Assembly-CSharp
         m_MethodName: OnAsteroidHit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &716928269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716928264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 726401ea72ffd144d82ada7aa97e1e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoidEventListener
+  _event: {fileID: 11400000, guid: 48e095d18199f5446bfb578fda0bef8f, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 716928266}
+        m_TargetAssemblyTypeName: Level1Manager, Assembly-CSharp
+        m_MethodName: StartLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

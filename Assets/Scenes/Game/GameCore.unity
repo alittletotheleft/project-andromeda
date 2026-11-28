@@ -4068,12 +4068,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _GameState: {fileID: 11400000, guid: 0e80ad5ae84934f41add9d1847b70cb9, type: 2}
-  _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
-  _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
   _LevelProgression: {fileID: 11400000, guid: 25c01736ad0be2f4eb63efb124355934, type: 2}
   _ShipManager: {fileID: 941066591}
   _LevelLoadManager: {fileID: 86577030}
+  _LevelStart: {fileID: 11400000, guid: 48e095d18199f5446bfb578fda0bef8f, type: 2}
   gameOverCanvas: {fileID: 1801226952}
+  gameCoreString: GameCore
 --- !u!114 &1916273688
 MonoBehaviour:
   m_ObjectHideFlags: 0

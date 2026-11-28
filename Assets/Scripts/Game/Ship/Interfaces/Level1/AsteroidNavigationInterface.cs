@@ -24,7 +24,6 @@ public class AsteroidNavigationInterface : MonoBehaviour
     {
         Vector3 newPosition = ship.rectTransform.anchoredPosition;
         newPosition.x = Mathf.Lerp(shipPositionClamp.x, shipPositionClamp.y, (options.normalizedPosition.x+1f)/2f);
-        Debug.Log($"{name}: {newPosition} ({options.normalizedPosition})");
         ship.rectTransform.anchoredPosition = newPosition;
     }
 
