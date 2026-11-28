@@ -17,29 +17,23 @@ public class Level1Manager : LevelManager
     [SerializeField] private ShipEvent _ShipHit;
     [SerializeField] private VoidEvent _LevelComplete;
     [SerializeField] private VoidEvent _GameOver;
-    [SerializeField] private TimelineAsset introScene;
-    [SerializeField] private TimelineAsset outroScene;
     [SerializeField] private int maxLives = 3;
     private int lives;
     [SerializeField] private int asteroidMaxCount = 8;
     private int asteroidCount;
 
+    [Header("Timelines")]
+    [SerializeField] private TimelineEvent _TimelinePlay;
+    [SerializeField] private TimelineEvent _TimelineStop;
+    [SerializeField] private TimelineAsset introScene;
+    [SerializeField] private TimelineAsset outroScene;
+
     public override void StartLevel()
     {
         LoadMenuInterface();
-        
-        _ShipScreens.navigationScreen.Load(asteroidNavigationInterface);
-        _ShipScreens.fuelScreen.Load(asteroidWarningInterface);
-
-        ship = _ShipComponents.ship;
-        steeringWheel = _ShipComponents.steeringWheel;
-        ship.Activate();
-        steeringWheel.Activate();
-
-        asteroidCount = 0;
-        lives = maxLives;
-
-        SpawnAsteroid();
+        _TimelinePlay.Invoke(new TimelineEventOptions {
+            sequence = introScene, callback = StartAsteroidSpawning
+        });
     }
 
     public override void EndLevel()
@@ -47,21 +41,23 @@ public class Level1Manager : LevelManager
         if (!_GameState.isGameRunning) return;
     }
 
-    private IEnumerator PlayIntro()
+    private void StartAsteroidSpawning(TimelineCallbackEventOptions options)
     {
-        yield return null;
-    }
-
-    private IEnumerator PlayOutro()
-    {
-        yield return null;
-        _LevelComplete.Invoke();
+        _ShipScreens.navigationScreen.Load(asteroidNavigationInterface);
+        _ShipScreens.fuelScreen.Load(asteroidWarningInterface);
+        ship = _ShipComponents.ship;
+        steeringWheel = _ShipComponents.steeringWheel;
+        ship.Activate();
+        steeringWheel.Activate();
+        asteroidCount = 0;
+        lives = maxLives;
+        SpawnAsteroid();
     }
 
     private void SpawnAsteroid()
     {
         if (!_GameState.isGameRunning) return;
-        
+
         if (asteroidCount >= asteroidMaxCount)
         {
             _LevelComplete.Invoke();
@@ -69,15 +65,15 @@ public class Level1Manager : LevelManager
         }
 
         asteroidCount++;
-        _AsteroidManager.SpawnAsteroid((asteroidCount-1f)/(asteroidMaxCount-1f));
+        _AsteroidManager.SpawnAsteroid((asteroidCount - 1f) / (asteroidMaxCount - 1f));
     }
 
     public void OnAsteroidHit()
     {
         if (!_GameState.isGameRunning) return;
-        
+
         lives--;
-        _ShipHit.Invoke(new ShipEventOptions{ normalizedHealth = (float)lives/maxLives });
+        _ShipHit.Invoke(new ShipEventOptions { normalizedHealth = (float)lives / maxLives });
         if (lives <= 0)
         {
             _GameOver.Invoke();

@@ -3085,6 +3085,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1452930535}
   - component: {fileID: 1452930536}
+  - component: {fileID: 1452930538}
+  - component: {fileID: 1452930537}
+  - component: {fileID: 1452930539}
   m_Layer: 0
   m_Name: Director
   m_TagString: Untagged
@@ -3100,12 +3103,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1452930534}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1916273686}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!320 &1452930536
 PlayableDirector:
@@ -3116,7 +3119,7 @@ PlayableDirector:
   m_GameObject: {fileID: 1452930534}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
+  m_PlayableAsset: {fileID: 0}
   m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
@@ -3124,6 +3127,75 @@ PlayableDirector:
   m_SceneBindings: []
   m_ExposedReferences:
     m_References: []
+--- !u!114 &1452930537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452930534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2d6033a0a1002e4ea10ada791890084, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimelineEventListener
+  _event: {fileID: 11400000, guid: 222371a71fbbcbf43b43a82077af8d1d, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1452930538}
+        m_TargetAssemblyTypeName: Director, Assembly-CSharp
+        m_MethodName: OnTimelinePlay
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1452930538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452930534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c4a4a4c6883ec048babe7e0877eacd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Director
+  director: {fileID: 1452930536}
+--- !u!114 &1452930539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452930534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2d6033a0a1002e4ea10ada791890084, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimelineEventListener
+  _event: {fileID: 11400000, guid: 067b3521cbe99b847a369b70fa3c22a5, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1452930538}
+        m_TargetAssemblyTypeName: Director, Assembly-CSharp
+        m_MethodName: OnTimelineStop
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1464516422
 GameObject:
   m_ObjectHideFlags: 0
@@ -4050,7 +4122,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1452930535}
   - {fileID: 941066590}
   - {fileID: 86577029}
   m_Father: {fileID: 0}
@@ -42901,6 +42972,7 @@ SceneRoots:
   - {fileID: 5640315336075413435}
   - {fileID: 410087041}
   - {fileID: 832575519}
+  - {fileID: 1452930535}
   - {fileID: 1908772958}
   - {fileID: 1916273686}
   - {fileID: 7894454523851201056}

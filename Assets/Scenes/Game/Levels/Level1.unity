@@ -211,10 +211,12 @@ MonoBehaviour:
   _ShipHit: {fileID: 11400000, guid: 4528018fcdfaccb4882c0dc080414d7c, type: 2}
   _LevelComplete: {fileID: 11400000, guid: a9f35094929024243bca7e1cc60f0759, type: 2}
   _GameOver: {fileID: 11400000, guid: 33cace646161aba4ab0b9b962851920f, type: 2}
-  introScene: {fileID: 11400000, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
-  outroScene: {fileID: 11400000, guid: 2abf4a8e5a53e0d4e95d41c1451f1b0a, type: 2}
   maxLives: 3
   asteroidMaxCount: 30
+  _TimelinePlay: {fileID: 11400000, guid: 222371a71fbbcbf43b43a82077af8d1d, type: 2}
+  _TimelineStop: {fileID: 11400000, guid: 067b3521cbe99b847a369b70fa3c22a5, type: 2}
+  introScene: {fileID: 11400000, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
+  outroScene: {fileID: 11400000, guid: 2abf4a8e5a53e0d4e95d41c1451f1b0a, type: 2}
 --- !u!114 &716928267
 MonoBehaviour:
   m_ObjectHideFlags: 0
