@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: 5f2649af64d6b77459d6f86158484de4
+=======
+guid: fe95c977dc1266f4db7421dfd56638a0
+>>>>>>> feat/models
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

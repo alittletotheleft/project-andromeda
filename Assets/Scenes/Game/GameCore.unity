@@ -2567,9 +2567,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98107feea85ab3b49943ee822779911f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  rotateSpeed: 90
-  isClamped: 0
-  rotateClamp: 80
+  angleOffsets:
+  - -70
+  - 0
+  - 70
+  - 180
+  turnDuration: 0.4
+  overshoot: 0.5
+  invertDirection: 0
 --- !u!43 &1038869211
 Mesh:
   m_ObjectHideFlags: 0
