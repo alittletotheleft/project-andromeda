@@ -2165,6 +2165,10 @@ PrefabInstance:
       value: Control Buttons
       objectReference: {fileID: 0}
     - target: {fileID: 399764273870296192, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
+      propertyPath: m_Spacing
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 399764273870296192, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
       propertyPath: m_ChildControlHeight
       value: 0
       objectReference: {fileID: 0}
@@ -2178,11 +2182,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3560026194073974624, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 3560026194073974624, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 3560026194073974624, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -2272,6 +2276,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4366412164612088488, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4366412164612088488, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -8462985206320887935, guid: 46d4f16cc93c6094cb4ab952fa5b5874, type: 3}
     - target: {fileID: 4834005477507314728, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -2310,11 +2322,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8784250680966225184, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 8784250680966225184, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 8784250680966225184, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -2324,6 +2336,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8948886968891652247, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8948886968891652247, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4472018325752341011, guid: 234f58d812ca42a4b994469c8e6da0b1, type: 3}
     - target: {fileID: 8967946560638843515, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -2357,7 +2377,9 @@ PrefabInstance:
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3831767663148950815, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
+    - {fileID: 6265599217115532706, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0ab1c353f993c6c4db7b9aa1afbef25b, type: 3}
