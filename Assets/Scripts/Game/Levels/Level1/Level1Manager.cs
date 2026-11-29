@@ -62,7 +62,11 @@ public class Level1Manager : LevelManager
 
         if (asteroidCount >= asteroidMaxCount)
         {
-            _LevelComplete.Invoke();
+            _TimelinePlay.Invoke(new TimelineEventOptions
+            {
+                sequence = outroScene,
+                callback = OnLevelComplete
+            });
             return;
         }
 
@@ -92,5 +96,10 @@ public class Level1Manager : LevelManager
     {
         if (!_GameState.isGameRunning) return;
         SpawnAsteroid();
+    }
+
+    public void OnLevelComplete(TimelineCallbackEventOptions options)
+    {
+        _LevelComplete.Invoke();
     }
 }
