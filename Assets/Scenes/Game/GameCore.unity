@@ -4205,7 +4205,7 @@ AudioSource:
   m_GameObject: {fileID: 742227120}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -5579872222715346059, guid: 44bf0bae582f6674b87b5d985dd1576b, type: 2}
+  OutputAudioMixerGroup: {fileID: -6052418214301794623, guid: 44bf0bae582f6674b87b5d985dd1576b, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -5617,6 +5617,7 @@ GameObject:
   - component: {fileID: 970309188}
   - component: {fileID: 970309190}
   - component: {fileID: 970309189}
+  - component: {fileID: 970309191}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -5632,7 +5633,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 970309187}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 1.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5743,9 +5744,38 @@ MonoBehaviour:
   - 0
   - 70
   - 180
+  maxTiltAngle: 3
   turnDuration: 0.4
   overshoot: 0.5
   invertDirection: 0
+--- !u!114 &970309191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970309187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de8aa58fdb766f2429686902a6f35bdb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SteeringWheelEventListener
+  _event: {fileID: 11400000, guid: 3c9f44575016191448d99bd28f867123, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 970309190}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: OnSteeringWheelChanged
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!43 &1046238208
 Mesh:
   m_ObjectHideFlags: 0
@@ -8207,7 +8237,7 @@ PlayableDirector:
   m_GameObject: {fileID: 1452930534}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 8d9176dd4df880442bd44ebb39f9a23c, type: 2}
+  m_PlayableAsset: {fileID: 11400000, guid: 64dacbca72a6bd041a53c56404c0cddb, type: 2}
   m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
@@ -8225,6 +8255,40 @@ PlayableDirector:
     value: {fileID: 2022551552}
   - key: {fileID: 9219555178674437928, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
     value: {fileID: 487712255}
+  - key: {fileID: -7360497225491857998, guid: 8d9176dd4df880442bd44ebb39f9a23c, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: -1507781845540550383, guid: 7cf002ba1708a9648803285690e7c02d, type: 2}
+    value: {fileID: 487712255}
+  - key: {fileID: -6852288499531979266, guid: 7cf002ba1708a9648803285690e7c02d, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: -1263335857853549122, guid: 7cf002ba1708a9648803285690e7c02d, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: 6403708933013173421, guid: 7cf002ba1708a9648803285690e7c02d, type: 2}
+    value: {fileID: 742227122}
+  - key: {fileID: 1795346291152963666, guid: 6ed1aa6597906ed49a289d79d10e5436, type: 2}
+    value: {fileID: 487712255}
+  - key: {fileID: 3790627870413800166, guid: 6ed1aa6597906ed49a289d79d10e5436, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: 4085170962219914810, guid: 6ed1aa6597906ed49a289d79d10e5436, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: 8246821543913176016, guid: 6ed1aa6597906ed49a289d79d10e5436, type: 2}
+    value: {fileID: 742227122}
+  - key: {fileID: -8745905383250327838, guid: 6719470ec5497d246a9e66e29115ef83, type: 2}
+    value: {fileID: 487712255}
+  - key: {fileID: 6171014016215447936, guid: 6719470ec5497d246a9e66e29115ef83, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: -6703520887832879871, guid: 6719470ec5497d246a9e66e29115ef83, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: 2402611840447618122, guid: 6719470ec5497d246a9e66e29115ef83, type: 2}
+    value: {fileID: 742227122}
+  - key: {fileID: 2179559331505932355, guid: 64dacbca72a6bd041a53c56404c0cddb, type: 2}
+    value: {fileID: 487712255}
+  - key: {fileID: 7508517533189895117, guid: 64dacbca72a6bd041a53c56404c0cddb, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: -6051486310156925456, guid: 64dacbca72a6bd041a53c56404c0cddb, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: 5794139465424411939, guid: 64dacbca72a6bd041a53c56404c0cddb, type: 2}
+    value: {fileID: 742227122}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &1452930537
@@ -45405,6 +45469,7 @@ MonoBehaviour:
   _ShipMove: {fileID: 11400000, guid: efe14abdedb468849b0fb8e244e5c130, type: 2}
   moveSpeed: 30
   maxXPosition: 6
+  maxTiltAngle: 10
 --- !u!114 &8085098089355809570
 MonoBehaviour:
   m_ObjectHideFlags: 0

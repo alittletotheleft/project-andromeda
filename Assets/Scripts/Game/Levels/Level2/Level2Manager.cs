@@ -27,6 +27,13 @@ public class Level2Manager : LevelManager
 
     public override void StartLevel()
     {
+        _TimelinePlay.Invoke(new TimelineEventOptions {
+           sequence = introScene, callback = Initialize 
+        });
+    }
+
+    private void Initialize(TimelineCallbackEventOptions options)
+    {
         LoadMenuInterface();
         LoadScreens();
         FetchComponents();
@@ -46,12 +53,19 @@ public class Level2Manager : LevelManager
 
         if (_navSequenceManager.IsWin)
         {
-            _LevelComplete.Invoke();
+            _TimelinePlay.Invoke(new TimelineEventOptions {
+                sequence = outroScene, callback = OnLevelComplete 
+            });
         }
         else
         {
             _GameOver.Invoke();
         }
+    }
+
+    public void OnLevelComplete(TimelineCallbackEventOptions options)
+    {
+        _LevelComplete.Invoke();
     }
 
     private void LoadScreens()

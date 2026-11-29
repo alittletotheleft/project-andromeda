@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [Tooltip("Degree offsets from the camera's starting rotation, ordered left to right. 0 = starting pose.")]
     [SerializeField] private float[] angleOffsets = { -70f, 0f, 70f, 180f };
+    [SerializeField] private float maxTiltAngle = 3f;
 
     [Header("Turn Feel")]
     [SerializeField] private float turnDuration = 0.4f;
@@ -91,5 +92,10 @@ public class PlayerMovement : MonoBehaviour
     {
         currentOffset = offset;
         transform.localRotation = Quaternion.AngleAxis(offset, Vector3.up) * baseRotation;
+    }
+
+    public void OnSteeringWheelChanged(SteeringWheelEventOptions options)
+    {
+        // Camera.main.transform.eulerAngles = new(0f, 0f, options.normalizedTurn * maxTiltAngle);
     }
 }

@@ -48,8 +48,16 @@ public class Level3Manager : LevelManager
         // decided to use prefabs to pass the fields which makes communciatoion between objects
         // impossible
         // I have deicded to keep the comments as a scarrings;
+        // < RESPONSE FROM THE DEVELOPER: Lmao >
+
         damageTimer = 0f;
-        
+        _TimelinePlay.Invoke(new TimelineEventOptions {
+           sequence = introScene, callback = Initialize 
+        });
+    }
+
+    private void Initialize(TimelineCallbackEventOptions options)
+    {
         LoadMenuInterface();
         LoadScreens();
         FetchComponents();
@@ -88,7 +96,9 @@ public class Level3Manager : LevelManager
 
         if (_TimerManager.IsTimeOver())
         {
-            _LevelComplete.Invoke();
+            _TimelinePlay.Invoke(new TimelineEventOptions {
+                sequence = outroScene, callback = OnLevelComplete 
+            });
         }
         else if (_TemepratureManager.IsDead() || _OxygenManager.IsDead() || _HealthManager.IsHealthGone())
         {
@@ -98,6 +108,11 @@ public class Level3Manager : LevelManager
         {
             Debug.Log("Keys keys keys o algo o algo aaaahhhhhh");
         }
+    }
+
+    public void OnLevelComplete(TimelineCallbackEventOptions options)
+    {
+        _LevelComplete.Invoke();
     }
 
     private void ApplyPeriodicDamage(IHealthDamageable damageable)
