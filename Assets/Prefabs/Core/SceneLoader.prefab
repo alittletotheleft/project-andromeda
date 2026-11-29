@@ -45,6 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e4d4e8e4e1562c41942a0dc308c3deb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
+  _TransitionFadeIn: {fileID: 11400000, guid: cda123a502728934dbe9535641a9f1fa, type: 2}
+  _TransitionFadeOut: {fileID: 11400000, guid: 293a47b4313c93f4d8edc4bfbf8c3fb6, type: 2}
   coreScene: {fileID: 11400000, guid: edd1a4791c3c700439ff12f104f57fc2, type: 2}
   defaultScene: {fileID: 11400000, guid: b7bfb3df3cddba44a99d7d03ee10c65c, type: 2}
 --- !u!114 &3440409603459749148
