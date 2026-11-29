@@ -12,6 +12,7 @@ Material:
   m_Parent: {fileID: 2100000, guid: 403480c71a09f48458a52faeddb0954a, type: 2}
   m_ModifiedSerializedProperties: 16
   m_ValidKeywords:
+  - _EMISSION
   - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords:
   - _FLIPBOOKBLENDING_OFF
@@ -40,7 +41,9 @@ Material:
     - _Surface: 1
     - _ZWrite: 0
     m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _CameraFadeParams: {r: 0, g: Infinity, b: 0, a: 0}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &7105717993317506702
