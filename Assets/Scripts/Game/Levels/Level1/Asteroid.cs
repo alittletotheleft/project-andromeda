@@ -6,6 +6,12 @@ public class Asteroid : MonoBehaviour
     [SerializeField] private AsteroidEvent _AsteroidMove;
     [SerializeField] private VoidEvent _AsteroidHit;
     [SerializeField] private VoidEvent _AsteroidDodge;
+    [SerializeField] private GameObject explosionParticles;
+    
+    [Header("Audio")] 
+    [SerializeField] private SoundEffectEvent _SoundEffectPlay;
+    [SerializeField] private SoundEffectData asteroidHit;
+    [SerializeField] private SoundEffectData asteroidWhizz;
     private float moveSpeed = 0f;
 
     public void Initialize(Vector3 _position, float _moveSpeed)
@@ -22,6 +28,9 @@ public class Asteroid : MonoBehaviour
         if (transform.position.z < 0f)
         {
             _AsteroidDodge.Invoke();
+            _SoundEffectPlay.Invoke(new SoundEffectEventOptions {
+                data = asteroidWhizz, position = transform.position
+            });
             DestroySelf();
         }
     }
@@ -31,6 +40,9 @@ public class Asteroid : MonoBehaviour
         if (other.CompareTag("ShipHitbox"))
         {
             _AsteroidHit.Invoke();
+            _SoundEffectPlay.Invoke(new SoundEffectEventOptions {
+                data = asteroidHit, position = transform.position
+            });
             DestroySelf();
         }
     }

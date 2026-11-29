@@ -19,6 +19,10 @@ public class Level1Manager : LevelManager
     [SerializeField] private int asteroidMaxCount = 8;
     private int asteroidCount;
 
+    [Header("Audio")]
+    [SerializeField] private SoundEffectEvent _SoundEffectPlay;
+    [SerializeField] private SoundEffectData asteroidWarning;
+
     public override void StartLevel()
     {
         LoadMenuInterface();
@@ -61,6 +65,10 @@ public class Level1Manager : LevelManager
             _LevelComplete.Invoke();
             return;
         }
+
+        _SoundEffectPlay.Invoke(new SoundEffectEventOptions {
+            data = asteroidWarning, position = transform.position
+        });
 
         asteroidCount++;
         _AsteroidManager.SpawnAsteroid((asteroidCount - 1f) / (asteroidMaxCount - 1f));

@@ -10,15 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 91dfac979e099344fac5ac6170518cf7, type: 3}
-  m_Name: ShipAmbience
+  m_Name: Grab
   m_EditorClassIdentifier: Assembly-CSharp::SoundEffectData
-  clips: []
-  group: {fileID: 0}
-  volume: 1
-  volumeVariance: 0
+  clips:
+  - {fileID: 8300000, guid: b9464f6d80a61924d813c18a30fe2b87, type: 3}
+  group: {fileID: -5579872222715346059, guid: 44bf0bae582f6674b87b5d985dd1576b, type: 2}
+  volume: 0.5
+  volumeVariance: 0.1
   pitch: 1
-  pitchVariance: 0
+  pitchVariance: 0.15
   loop: 0
-  spatialBlend: 1
+  spatialBlend: 0
   minDistance: 1
   maxDistance: 25
