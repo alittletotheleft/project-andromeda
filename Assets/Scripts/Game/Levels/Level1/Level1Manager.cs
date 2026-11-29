@@ -27,12 +27,20 @@ public class Level1Manager : LevelManager
     [SerializeField] private TimelineEvent _TimelineStop;
     [SerializeField] private TimelineAsset introScene;
     [SerializeField] private TimelineAsset outroScene;
+    [SerializeField] private bool DEBUG_skipIntroScene = false;
 
     public override void StartLevel()
     {
         LoadMenuInterface();
-        _TimelinePlay.Invoke(new TimelineEventOptions {
-            sequence = introScene, callback = StartAsteroidSpawning
+        if (DEBUG_skipIntroScene)
+        {
+            StartAsteroidSpawning(new TimelineCallbackEventOptions { });
+            return;
+        }
+        _TimelinePlay.Invoke(new TimelineEventOptions
+        {
+            sequence = introScene,
+            callback = StartAsteroidSpawning
         });
     }
 

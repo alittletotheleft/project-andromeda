@@ -58,7 +58,25 @@ MonoBehaviour:
       m_RotationOrder: 4
     m_MixOutCurve:
       serializedVersion: 2
-      m_Curve: []
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -76,7 +94,7 @@ MonoBehaviour:
     m_Start: 11.316666666666666
     m_ClipIn: 0
     m_Asset: {fileID: 7700994030742653205}
-    m_Duration: 10.508934240362812
+    m_Duration: 5.566666666666666
     m_TimeScale: 1
     m_ParentTrack: {fileID: -8309050084646036645}
     m_EaseInDuration: 0
@@ -703,14 +721,14 @@ MonoBehaviour:
   m_Version: 3
   m_AnimClip: {fileID: 0}
   m_Locked: 0
-  m_Muted: 0
+  m_Muted: 1
   m_CustomPlayableFullTypename: 
   m_Curves: {fileID: 0}
   m_Parent: {fileID: 11400000}
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 21.82560090702948
+    m_Start: 1.0333333333333334
     m_ClipIn: 0
     m_Asset: {fileID: 1701836459046834432}
     m_Duration: 18.766666666666666

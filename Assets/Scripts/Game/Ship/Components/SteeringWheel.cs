@@ -7,7 +7,6 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
     IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private SteeringWheelEvent _SteeringWheelChanged;
-    [SerializeField] private GameObject wheelModel;
     [SerializeField] private float maxTurnAngle = 120.0f;
     [SerializeField] private float centerSpeed = 100.0f;
     private float currentTurnAngle;
@@ -66,9 +65,11 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
 
     public void OnDrag(PointerEventData eventData)
     {
+        Debug.Log("Woooooow");
+        
         if (!isActivated || !isDragging) return;
 
-        // Debug.Log("Meow");
+        Debug.Log("Meow");
 
         if (TryGetScreenDirection(eventData, out Vector2 direction))
         {
@@ -78,7 +79,7 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
             previousDirection = direction;
         }
 
-        // Debug.Log($"{name}: currentTurnAngle: {currentTurnAngle}");
+        Debug.Log($"{name}: currentTurnAngle: {currentTurnAngle}");
     }
 
     public void OnPointerUp(PointerEventData eventData)
