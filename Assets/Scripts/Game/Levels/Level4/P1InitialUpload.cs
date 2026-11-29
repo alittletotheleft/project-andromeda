@@ -13,6 +13,9 @@ public class P1InitialUpload : MonoBehaviour
     [SerializeField] private TMP_Text uploadText;
     [SerializeField] private float uploadTime = 30f;
     private float progress = 0;
+    
+    // Events
+    public event Action OnNextPhase;
 
     public void StartScreen()
     {
@@ -37,6 +40,10 @@ public class P1InitialUpload : MonoBehaviour
         {
             StartScreen();
         }
+        else
+        {
+            OnNextPhase?.Invoke();
+        }
     }
 
     private void UpdateDisplay()
@@ -51,7 +58,7 @@ public class P1InitialUpload : MonoBehaviour
         {
             UpdateDisplay();
             yield return new WaitForSeconds(0.2f);
-            progress += uploadSlider.maxValue / (uploadTime / 0.2f); 
+            progress = Mathf.Clamp(progress + uploadSlider.maxValue / (uploadTime / 0.2f), 0, 100); 
         }
         UpdateDisplay();
         yield return new WaitForSeconds(1f);
