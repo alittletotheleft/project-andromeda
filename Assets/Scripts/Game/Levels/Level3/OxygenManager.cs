@@ -4,12 +4,16 @@ using UnityEngine;
 
 public class OxygenManager : BaseRefreshScreen, IHealthDamageable
 {
+    [Header("Game variables")]
     [SerializeField] private TMP_Text oxygenText;
     [SerializeField] private float oxygenDecay = 0.04f;
+    [SerializeField] private TMP_Text thresholdText;
+    [Range(0f, 100f)] [SerializeField] private float threshold = 60f;
     
     [Header("Catching")]
     [SerializeField] private CatchZone catchZone;
     [SerializeField] private float timerWhenCatched = 0f;
+    
     
     private float oxygen = 100;
     private float initialOxygenLevel = 100;
@@ -28,6 +32,7 @@ public class OxygenManager : BaseRefreshScreen, IHealthDamageable
     protected override void RefreshDisplay()
     {
         oxygenText.text = oxygen.ToString("F2") + "%";
+        thresholdText.text = threshold.ToString("F1") + "%";
     }
 
     protected override IEnumerator CoroutineUpdate()
@@ -42,7 +47,7 @@ public class OxygenManager : BaseRefreshScreen, IHealthDamageable
     
     public bool IsDamaged()
     {
-        return !(catchZone.IsTargetInside);
+        return !(catchZone.IsTargetInside) && (oxygen < threshold);
     }
     
     public bool IsDead()

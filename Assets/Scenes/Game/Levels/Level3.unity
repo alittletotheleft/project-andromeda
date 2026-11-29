@@ -171,17 +171,17 @@ MonoBehaviour:
   _MenuInterface: {fileID: 5065836677252012942, guid: 7674b31b005bde0479b12337004de500, type: 3}
   _GameOver: {fileID: 11400000, guid: 33cace646161aba4ab0b9b962851920f, type: 2}
   _LevelComplete: {fileID: 11400000, guid: a9f35094929024243bca7e1cc60f0759, type: 2}
-  _TimelinePlay: {fileID: 11400000, guid: 222371a71fbbcbf43b43a82077af8d1d, type: 2}
-  _TimelineStop: {fileID: 11400000, guid: 067b3521cbe99b847a369b70fa3c22a5, type: 2}
-  introScene: {fileID: 11400000, guid: 7cf002ba1708a9648803285690e7c02d, type: 2}
-  outroScene: {fileID: 11400000, guid: 6ed1aa6597906ed49a289d79d10e5436, type: 2}
+  _TimelinePlay: {fileID: 0}
+  _TimelineStop: {fileID: 0}
+  introScene: {fileID: 0}
+  outroScene: {fileID: 0}
   DEBUG_skipIntroScene: 0
   temperatureInterface: {fileID: 3541844643950415847, guid: c890eccba7c02344785101f13b3d9ea0, type: 3}
   oxygenInterface: {fileID: 3541844643950415847, guid: c1387bde11120404ab80c3e68c0339fe, type: 3}
   healthInterface: {fileID: 5818618228240128855, guid: 8a9619d513161a94da4140a6fd77776b, type: 3}
   timerInterface: {fileID: 5818618228240128855, guid: a83152835e5ae7443816433b47e6d01d, type: 3}
-  healthReduction: 5
-  damageInterval: 1
+  healthReduction: 0.25
+  damageInterval: 0.2
 --- !u!114 &716928268
 MonoBehaviour:
   m_ObjectHideFlags: 0
