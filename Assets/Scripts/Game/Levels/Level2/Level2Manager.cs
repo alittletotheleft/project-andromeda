@@ -44,8 +44,6 @@ public class Level2Manager : LevelManager
     {
         if (levelEnded) return;
         levelEnded = true;
-
-        Debug.Log("Level 2 Ended");
     }
 
     private void LoadScreens()
