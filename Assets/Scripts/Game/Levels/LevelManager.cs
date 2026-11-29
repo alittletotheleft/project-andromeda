@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Timeline;
 
 public abstract class LevelManager : MonoBehaviour
 {
@@ -9,12 +10,18 @@ public abstract class LevelManager : MonoBehaviour
     [SerializeField] private protected ShipComponents _ShipComponents;
     [SerializeField] private protected GameObject _MenuInterface;
 
-    // [SerializeField] private protected string levelString;
-    // [SerializeField] private protected string nextLevelString;
+    [Header("Level Configurations")]
+    [SerializeField] private protected VoidEvent _GameOver;
+    [SerializeField] private protected VoidEvent _LevelComplete;
+
+    [Header("Timelines")]
+    [SerializeField] private protected TimelineEvent _TimelinePlay;
+    [SerializeField] private protected TimelineEvent _TimelineStop;
+    [SerializeField] private protected TimelineAsset introScene;
+    [SerializeField] private protected TimelineAsset outroScene;
+    [SerializeField] private protected bool DEBUG_skipIntroScene = false;
 
     public LevelData GetData() { return _LevelData; }
-    // public string GetLevel() { return levelString; }
-    // public string GetNextLevel() { return nextLevelString; }
     
     public void LoadMenuInterface() {_ShipScreens.menuScreen.Load(_MenuInterface); }
 

@@ -62,9 +62,14 @@ public class Level4Manager : LevelManager
         ScreenStartup();
     }
 
-    public override void EndLevel()
+    private void OnDisable()
     {
         UnsubscribeEvents(navInterface._currentPhase);
+    }
+
+    public override void EndLevel()
+    {
+        // UnsubscribeEvents(navInterface._currentPhase);
     }
 
     private void ScreenStartup()
@@ -166,6 +171,12 @@ public class Level4Manager : LevelManager
         navInterface.NextPhase();
         oxygenInterface.NextPhase();
         temperatureInterface.NextPhase();
+
+        if (fuelInterface._currentPhase == 3)
+        {
+            _LevelComplete.Invoke();
+            return;
+        }
 
         ScreenStartup();
     }

@@ -169,6 +169,13 @@ MonoBehaviour:
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
   _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
   _MenuInterface: {fileID: 5065836677252012942, guid: 7674b31b005bde0479b12337004de500, type: 3}
+  _GameOver: {fileID: 11400000, guid: 33cace646161aba4ab0b9b962851920f, type: 2}
+  _LevelComplete: {fileID: 11400000, guid: a9f35094929024243bca7e1cc60f0759, type: 2}
+  _TimelinePlay: {fileID: 11400000, guid: 222371a71fbbcbf43b43a82077af8d1d, type: 2}
+  _TimelineStop: {fileID: 11400000, guid: 067b3521cbe99b847a369b70fa3c22a5, type: 2}
+  introScene: {fileID: 11400000, guid: 04341424c6aa7cf41b2e526782f46ffe, type: 2}
+  outroScene: {fileID: 11400000, guid: 876d396790efe0449ba057c8b33a0d7f, type: 2}
+  DEBUG_skipIntroScene: 0
   navSequenceInterface: {fileID: 5818618228240128855, guid: cab46a23664ee254f97ed04a15705349, type: 3}
   mapInterface: {fileID: 5818618228240128855, guid: 44c1416038c08ee4485d48170bd15454, type: 3}
   missionDetailsInterface: {fileID: 3541844643950415847, guid: 4d7b13bd8dfa6584d8b241c936bf80d8, type: 3}

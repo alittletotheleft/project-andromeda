@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Timeline;
 
 public class Level2Manager : LevelManager
 {
-    [Space]
     [Header("Interfaces")]
     [SerializeField] private GameObject navSequenceInterface;
     [SerializeField] private GameObject mapInterface;
@@ -22,7 +22,6 @@ public class Level2Manager : LevelManager
         if (_navSequenceManager.IsWin || _navSequenceManager.LifeCount <= 0)
         {
             EndLevel();
-            return;
         }
     }
 
@@ -44,6 +43,15 @@ public class Level2Manager : LevelManager
     {
         if (levelEnded) return;
         levelEnded = true;
+
+        if (_navSequenceManager.IsWin)
+        {
+            _LevelComplete.Invoke();
+        }
+        else
+        {
+            _GameOver.Invoke();
+        }
     }
 
     private void LoadScreens()

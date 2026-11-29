@@ -5,7 +5,6 @@ using UnityEngine.Timeline;
 public class Level1Manager : LevelManager
 {
     [Header("Interfaces")]
-    [SerializeField] private GameObject hackedInterface;
     [SerializeField] private GameObject asteroidWarningInterface;
     [SerializeField] private GameObject asteroidNavigationInterface;
     [SerializeField] private GameObject shipFuelInterface;
@@ -15,19 +14,10 @@ public class Level1Manager : LevelManager
     [Header("Level Configurations")]
     [SerializeField] private AsteroidManager _AsteroidManager;
     [SerializeField] private ShipEvent _ShipHit;
-    [SerializeField] private VoidEvent _LevelComplete;
-    [SerializeField] private VoidEvent _GameOver;
     [SerializeField] private int maxLives = 3;
     private int lives;
     [SerializeField] private int asteroidMaxCount = 8;
     private int asteroidCount;
-
-    [Header("Timelines")]
-    [SerializeField] private TimelineEvent _TimelinePlay;
-    [SerializeField] private TimelineEvent _TimelineStop;
-    [SerializeField] private TimelineAsset introScene;
-    [SerializeField] private TimelineAsset outroScene;
-    [SerializeField] private bool DEBUG_skipIntroScene = false;
 
     public override void StartLevel()
     {

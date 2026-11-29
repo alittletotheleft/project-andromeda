@@ -1,9 +1,9 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Level3Manager : LevelManager
 {
-    [Space]
     [Header("Screen Interfaces")]
     [SerializeField] private GameObject temperatureInterface;
     [SerializeField] private GameObject oxygenInterface;
@@ -86,8 +86,18 @@ public class Level3Manager : LevelManager
         if (levelEnded) return;
         levelEnded = true;
 
-        Debug.Log("Level 3 Ended");
-        // Add your level-end logic here (e.g., notify GameManager)
+        if (_TimerManager.IsTimeOver())
+        {
+            _LevelComplete.Invoke();
+        }
+        else if (_TemepratureManager.IsDead() || _OxygenManager.IsDead() || _HealthManager.IsHealthGone())
+        {
+            _GameOver.Invoke();
+        }
+        else
+        {
+            Debug.Log("Keys keys keys o algo o algo aaaahhhhhh");
+        }
     }
 
     private void ApplyPeriodicDamage(IHealthDamageable damageable)
