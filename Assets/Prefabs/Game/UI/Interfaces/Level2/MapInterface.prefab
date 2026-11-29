@@ -65,9 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Failure Threshold: -10%
-
-    GPS Status: Compromised'
+  m_text: 'WARNING: REINPUT GPS NAVIGATION DIRECTIONS'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a0593a6f65fa63448e732243414a15d, type: 2}
   m_sharedMaterial: {fileID: -2298656916548856196, guid: 8a0593a6f65fa63448e732243414a15d, type: 2}
@@ -94,8 +92,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 3.3
-  m_fontSizeBase: 3.3
+  m_fontSize: 3.88
+  m_fontSizeBase: 3.88
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -174,8 +172,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -28.7499, y: 36.380615}
-  m_SizeDelta: {x: 49.5004, y: 12.2066}
+  m_AnchoredPosition: {x: -31.8001, y: 37.2767}
+  m_SizeDelta: {x: 55.6007, y: 13.9988}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &847277145675099801
 CanvasRenderer:
@@ -247,8 +245,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 87.355, y: -30.028}
-  m_SizeDelta: {x: 166.71, y: 50.977}
+  m_AnchoredPosition: {x: 87.355, y: -28.228012}
+  m_SizeDelta: {x: 166.71, y: 47.377}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4975176130447032090
 GameObject:
@@ -309,7 +307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.21960784, g: 0.7137255, b: 1, a: 0.39215687}
+  m_Color: {r: 1, g: 0.2358489, b: 0.30229983, a: 0.39215687}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -600,7 +598,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Distance to Target: 36%'
+  m_text: 'GPS STATUS: COMPROMISED'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8a0593a6f65fa63448e732243414a15d, type: 2}
   m_sharedMaterial: {fileID: -2298656916548856196, guid: 8a0593a6f65fa63448e732243414a15d, type: 2}
