@@ -22,7 +22,9 @@ public class ShipScreen : MonoBehaviour
         int index;
         for (index = transform.childCount; index > 0; index--)
         {
-            Destroy(transform.GetChild(index-1).gameObject);
+            GameObject child = transform.GetChild(index - 1).gameObject;
+            child.SetActive(false);
+            Destroy(child);
         }
     }
     

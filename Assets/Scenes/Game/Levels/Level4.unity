@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 716928265}
   - component: {fileID: 716928267}
   - component: {fileID: 716928268}
+  - component: {fileID: 716928269}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: LevelManager
@@ -168,8 +169,24 @@ MonoBehaviour:
   _GameState: {fileID: 11400000, guid: 0e80ad5ae84934f41add9d1847b70cb9, type: 2}
   _ShipScreens: {fileID: 11400000, guid: 6689896606631d5439f8f4e4d9e16863, type: 2}
   _ShipComponents: {fileID: 11400000, guid: d08d7f7325705f143a75d36f28b1ea54, type: 2}
-  _MenuInterface: {fileID: 0}
-  testLevelInterfaceObject: {fileID: 3541844643950415847, guid: 4e000480a82e0754092ec19ee0780d8a, type: 3}
+  _MenuInterface: {fileID: 5065836677252012942, guid: 7674b31b005bde0479b12337004de500, type: 3}
+  fuelInterface:
+    _p1: {fileID: 0}
+    _p2: {fileID: 5818618228240128855, guid: f68611d83e47c8b4bbced83d73e166aa, type: 3}
+    _p3: {fileID: 0}
+  navInterface:
+    _p1: {fileID: 5818618228240128855, guid: 1e8383ca1bd907a4c83081f7fb372836, type: 3}
+    _p2: {fileID: 5818618228240128855, guid: f68611d83e47c8b4bbced83d73e166aa, type: 3}
+    _p3: {fileID: 5818618228240128855, guid: 61aea4d33a879414db31271ca35e937a, type: 3}
+  temperatureInterface:
+    _p1: {fileID: 0}
+    _p2: {fileID: 3541844643950415847, guid: 08cfdddf4f138dc4593c8527321ca236, type: 3}
+    _p3: {fileID: 0}
+  oxygenInterface:
+    _p1: {fileID: 0}
+    _p2: {fileID: 3541844643950415847, guid: 08cfdddf4f138dc4593c8527321ca236, type: 3}
+    _p3: {fileID: 0}
+  _simonSaysManager: {fileID: 716928269}
 --- !u!114 &716928268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,6 +215,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &716928269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716928264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2f54737066142c98eb3358808997ad0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimonSaysManager
+  maxLevel: 5
+  flashDuration: 1
+  successFlashDuration: 1.5
+  delayBetweenFlashes: 0.25
+  delayBetweenRounds: 0.8
 --- !u!1001 &4788441496671295680
 PrefabInstance:
   m_ObjectHideFlags: 0
