@@ -65,11 +65,11 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
 
     public void OnDrag(PointerEventData eventData)
     {
-        Debug.Log("Woooooow");
+        // Debug.Log("Woooooow");
         
         if (!isActivated || !isDragging) return;
 
-        Debug.Log("Meow");
+        // Debug.Log("Meow");
 
         if (TryGetScreenDirection(eventData, out Vector2 direction))
         {
@@ -79,7 +79,7 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
             previousDirection = direction;
         }
 
-        Debug.Log($"{name}: currentTurnAngle: {currentTurnAngle}");
+        // Debug.Log($"{name}: currentTurnAngle: {currentTurnAngle}");
     }
 
     public void OnPointerUp(PointerEventData eventData)
