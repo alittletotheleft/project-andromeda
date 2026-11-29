@@ -167,6 +167,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3440409603459749148, guid: 1bc338a7bb276964da690d95952cd980, type: 3}
+      propertyPath: _response.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3634366448654663894, guid: 1bc338a7bb276964da690d95952cd980, type: 3}
       propertyPath: m_Name
       value: SceneLoader

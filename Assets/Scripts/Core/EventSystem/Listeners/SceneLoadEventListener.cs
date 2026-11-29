@@ -1,4 +1,4 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class SceneLoadEventListener : ParamEventListener<SceneLoadOptions> { }
+public class SceneLoadEventListener : ParamEventListener<SceneLoadEventOptions> { }

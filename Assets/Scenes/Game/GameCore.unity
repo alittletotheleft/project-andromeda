@@ -3418,7 +3418,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!224 &1517663698
 RectTransform:
@@ -4151,8 +4151,11 @@ MonoBehaviour:
   _ShipManager: {fileID: 941066591}
   _LevelLoadManager: {fileID: 86577030}
   _LevelStart: {fileID: 11400000, guid: 48e095d18199f5446bfb578fda0bef8f, type: 2}
+  _GameComplete: {fileID: 11400000, guid: 6dbdeed7d64a69748bccd84a2fe8630a, type: 2}
+  _SceneLoad: {fileID: 11400000, guid: 0709a0358adbcd64e93b392e9faf2cff, type: 2}
   gameOverCanvas: {fileID: 1801226952}
-  gameCoreString: GameCore
+  gameCore: {fileID: 11400000, guid: 6725a37b1f740e042aa55e1174b6afb7, type: 2}
+  gameComplete: {fileID: 11400000, guid: 32e4e61a3b946da4db790ed300dd1e30, type: 2}
 --- !u!114 &1916273688
 MonoBehaviour:
   m_ObjectHideFlags: 0

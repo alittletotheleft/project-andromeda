@@ -1,10 +1,12 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public struct SceneUnloadOptions
+[Serializable]
+public struct SceneUnloadEventOptions
 {
-    public string scene;
+    public SceneReference scene;
 }
 
 [CreateAssetMenu(fileName = "New Scene Unload Event", menuName = "ScriptableObjects/Events/Scene Unload Event")]
-public class SceneUnloadEvent : ParamEvent<SceneUnloadOptions> { }
+public class SceneUnloadEvent : ParamEvent<SceneUnloadEventOptions> { }

@@ -8,10 +8,12 @@ public class Director : MonoBehaviour
 {
     [SerializeField] private PlayableDirector director;
     private Action<TimelineCallbackEventOptions> currentCallback;
+    private bool isQuitting;
 
     private void Awake()
     {
         currentCallback = null;
+        isQuitting = false;
     }
 
     private void OnEnable()
@@ -39,6 +41,20 @@ public class Director : MonoBehaviour
 
     public void OnDirectorStopped(PlayableDirector stoppedDirector)
     {
+        // Frankly some stupid shit
+        // if (!Application.isPlaying || this == null || !isActiveAndEnabled)
+        //     return;
+        // Debug.Log($"{name}: {Application.isPlaying}, {this == null}, {isActiveAndEnabled}");
+        // const double epsilon = 0.01;
+        // if (stoppedDirector.time < stoppedDirector.duration - epsilon)
+        //     return;
+
+        if (isQuitting || this == null || stoppedDirector == null || !isActiveAndEnabled) return;
         currentCallback?.Invoke(new TimelineCallbackEventOptions { });
+    }
+
+    private void OnApplicationQuit()
+    {
+        isQuitting = true;
     }
 }

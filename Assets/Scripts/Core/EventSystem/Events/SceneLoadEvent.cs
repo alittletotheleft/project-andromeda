@@ -2,10 +2,11 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public struct SceneLoadOptions
+public struct SceneLoadEventOptions
 {
-    public string scene;
+    public SceneReference sceneReference;
+    public bool setActive;
 }
 
 [CreateAssetMenu(fileName = "New Scene Load Event", menuName = "ScriptableObjects/Events/Scene Load Event")]
-public class SceneLoadEvent : ParamEvent<SceneLoadOptions> { }
+public class SceneLoadEvent : ParamEvent<SceneLoadEventOptions> { }

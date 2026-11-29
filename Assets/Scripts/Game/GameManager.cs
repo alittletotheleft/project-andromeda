@@ -15,8 +15,11 @@ public class GameManager : MonoBehaviour
 
     [Space]
     [SerializeField] private VoidEvent _LevelStart;
+    [SerializeField] private VoidEvent _GameComplete;
+    [SerializeField] private SceneLoadEvent _SceneLoad;
     [SerializeField] private Canvas gameOverCanvas;
-    [SerializeField] private string gameCoreString = "GameCore";
+    [SerializeField] private SceneReference gameCore;
+    [SerializeField] private SceneReference gameComplete;
     private bool isTransitioning;
 
     private void Awake()
@@ -34,7 +37,7 @@ public class GameManager : MonoBehaviour
             BindAndStartLevel(manager);
             return;
         }
-        
+
         StartCoroutine(TransitionToLevel(_LevelProgression.levels[0], false));
     }
 
@@ -53,7 +56,7 @@ public class GameManager : MonoBehaviour
 
     private void EnsureCoreSceneActive()
     {
-        Scene coreScene = SceneManager.GetSceneByName(gameCoreString);
+        Scene coreScene = SceneManager.GetSceneByName(gameCore.SceneName);
         if (coreScene.IsValid() && SceneManager.GetActiveScene() != coreScene)
         {
             SceneManager.SetActiveScene(coreScene);
@@ -65,6 +68,12 @@ public class GameManager : MonoBehaviour
         int currentIndex = _LevelProgression.levels.IndexOf(_GameState.currentLevel);
         int nextIndex = (currentIndex + 1) % _LevelProgression.levels.Count;
         return _LevelProgression.levels[nextIndex];
+    }
+
+    private bool IsCurrentLevelLastLevel()
+    {
+        int currentIndex = _LevelProgression.levels.IndexOf(_GameState.currentLevel);
+        return currentIndex + 1 >= _LevelProgression.levels.Count;
     }
 
     private IEnumerator TransitionToLevel(LevelData targetLevel, bool unloadCurrent)
@@ -98,6 +107,14 @@ public class GameManager : MonoBehaviour
     {
         if (isTransitioning) return;
         _ShipManager.ClearAllScreens();
+        if (IsCurrentLevelLastLevel())
+        {
+            // _GameComplete.Invoke();
+            // _SceneLoad.Invoke(new SceneLoadEventOptions { sceneReference = gameComplete });
+            OnGameComplete();
+            return;
+        }
+
         LevelData nextLevel = GetNextLevel();
         StartCoroutine(TransitionToLevel(nextLevel, true));
     }
@@ -112,5 +129,10 @@ public class GameManager : MonoBehaviour
     {
         StartCoroutine(TransitionToLevel(_GameState.currentLevel, true));
         gameOverCanvas.gameObject.SetActive(false);
+    }
+
+    public void OnGameComplete()
+    {
+        _SceneLoad.Invoke(new SceneLoadEventOptions { sceneReference = gameComplete });
     }
 }
