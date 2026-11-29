@@ -311,7 +311,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 41.2}
-  m_SizeDelta: {x: 54, y: 19}
+  m_SizeDelta: {x: 54, y: 24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3993740569740795122
 CanvasRenderer:
@@ -427,6 +427,7 @@ GameObject:
   - component: {fileID: 662736029099068023}
   - component: {fileID: 6505070819568869916}
   - component: {fileID: 819619742563606820}
+  - component: {fileID: 5280250543901764067}
   m_Layer: 5
   m_Name: OxygenBall
   m_TagString: Untagged
@@ -527,6 +528,28 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 8.92
+--- !u!114 &5280250543901764067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3330933112521078124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89312aae047a8644fb5cc7794dd54c6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  oxygenBar: {fileID: 286437446543180212}
+  minSpeed: 80
+  maxSpeed: 350
+  smoothTime: 0.25
+  pauseDurationRange: {x: 0.3, y: 1.2}
+  hoverDurationRange: {x: 1, y: 2.5}
+  hoverRadius: 30
+  hoverFrequency: 3
+  chanceToDart: 0.25
+  chanceToHover: 0.4
 --- !u!1 &3541844643950415847
 GameObject:
   m_ObjectHideFlags: 0
@@ -659,7 +682,9 @@ MonoBehaviour:
   refreshSpeed: 0.1
   activateScreen: 1
   oxygenText: {fileID: 5551580928461738516}
-  oxygenDecay: 0.04
+  oxygenDecay: 0.12
+  thresholdText: {fileID: 4681036099157223943}
+  threshold: 75
   catchZone: {fileID: 501441792944469083}
   timerWhenCatched: 0
 --- !u!1 &4702901342334599746

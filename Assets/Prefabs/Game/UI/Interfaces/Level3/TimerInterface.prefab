@@ -523,7 +523,7 @@ MonoBehaviour:
   percentageDisplay: {fileID: 260729478366831429}
   progressBar: {fileID: 3495462285464803731}
   secondsDisplay: {fileID: 1861640105063228065}
-  timeStart: 100
+  timeStart: 60
 --- !u!1 &6476381700475205026
 GameObject:
   m_ObjectHideFlags: 0
