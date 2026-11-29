@@ -217,7 +217,7 @@ MonoBehaviour:
   _TimelineStop: {fileID: 11400000, guid: 067b3521cbe99b847a369b70fa3c22a5, type: 2}
   introScene: {fileID: 11400000, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
   outroScene: {fileID: 11400000, guid: 2abf4a8e5a53e0d4e95d41c1451f1b0a, type: 2}
-  DEBUG_skipIntroScene: 1
+  DEBUG_skipIntroScene: 0
 --- !u!114 &716928267
 MonoBehaviour:
   m_ObjectHideFlags: 0

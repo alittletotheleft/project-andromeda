@@ -34,6 +34,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        EnsureCoreSceneActive();
         if (TryBindExistingLevel(out LevelManager manager))
         {
             BindAndStartLevel(manager);
