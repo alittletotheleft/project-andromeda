@@ -1,50 +1,73 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum MenuScreens
 {
-    PAUSE,
+    INFO,
     SETTINGS,
     EXIT
 }
 
 public class MenuScreenManager : MonoBehaviour
 {
-    [SerializeField] private GameObject pauseMenu;
-    [SerializeField] private GameObject settingsMenu;
-    [SerializeField] private GameObject exitMenu;
-
-    public void Start()
+    [System.Serializable]
+    public class MenuEntry
     {
-        pauseMenu.SetActive(false);
-        settingsMenu.SetActive(true);
-        exitMenu.SetActive(false);
+        public MenuScreens screen;
+        public GameObject root;
     }
     
-    public void ActivatePauseMenu()
+    [SerializeField] private List<MenuEntry> menus = new List<MenuEntry>();
+    [SerializeField] private MenuScreens startingScreen = MenuScreens.INFO;
+
+    private readonly Dictionary<MenuScreens, GameObject> _lookup = new Dictionary<MenuScreens, GameObject>();
+    private MenuScreens _current;
+
+    public MenuScreens Current => _current;
+    
+    public void ActivateInfoMenu() => Show(MenuScreens.INFO);
+    public void ActivateSettingsMenu() => Show(MenuScreens.SETTINGS);
+    public void ActivateExitMenu() => Show(MenuScreens.EXIT);
+
+    private void Awake()
     {
-        pauseMenu.SetActive(true);
-        settingsMenu.SetActive(false);
-        exitMenu.SetActive(false);
+        _lookup.Clear();
+        foreach (var entry in menus)
+        {
+            if (entry.root == null) continue;
+            if (_lookup.ContainsKey(entry.screen))
+            {
+                Debug.LogWarning($"[MenuScreenManager] Duplicate entry for {entry.screen}", this);
+                continue;
+            }
+            _lookup.Add(entry.screen, entry.root);
+        }
     }
 
-    public void ActivateSettingsMenu()
+    private void Start()
     {
-        pauseMenu.SetActive(false);
-        settingsMenu.SetActive(true);
-        exitMenu.SetActive(false);
+        Show(startingScreen);
     }
-
-    public void ActivateExitMenu()
+    
+    public void Show(MenuScreens screen)
     {
-        pauseMenu.SetActive(false);
-        settingsMenu.SetActive(false);
-        exitMenu.SetActive(true);
+        if (!_lookup.TryGetValue(screen, out var target))
+        {
+            Debug.LogWarning($"[MenuScreenManager] No menu registered for {screen}", this);
+            return;
+        }
+
+        foreach (var kvp in _lookup)
+            kvp.Value.SetActive(kvp.Key == screen);
+
+        _current = screen;
     }
 
     public void QuitGame()
     {
-        exitMenu.SetActive(false);
+        if (_lookup.TryGetValue(MenuScreens.EXIT, out var exitMenu))
+            exitMenu.SetActive(false);
+
         Debug.Log("Quit Game");
     }
 }
