@@ -1,22 +1,96 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class Level2Manager : LevelManager
 {
     [Space]
-    [SerializeField] private GameObject testLevelInterfaceObject;
-    [SerializeField] private GameObject topLeftScreenInterface;
-    [SerializeField] private GameObject topRightScreenInterface;
-    [SerializeField] private GameObject leftScreenInterface;
+    [Header("Interfaces")]
+    [SerializeField] private GameObject navSequenceInterface;
+    [SerializeField] private GameObject mapInterface;
+    [SerializeField] private GameObject missionDetailsInterface;
+    [SerializeField] private GameObject shipHealthInterface;
+
+    private NavSequenceManager _navSequenceManager;
+    private MapInterfaceManager _mapInterfaceManager;
+
+    private bool levelEnded = false;
+
+    public void Update()
+    {
+        if (levelEnded || _navSequenceManager == null) return;
+        if (_navSequenceManager.IsWin || _navSequenceManager.LifeCount <= 0)
+        {
+            EndLevel();
+            return;
+        }
+    }
 
     public override void StartLevel()
     {
         LoadMenuInterface();
-        
-        _ShipScreens.oxygenScreen.Load(testLevelInterfaceObject);
-        _ShipScreens.fuelScreen.Load(topLeftScreenInterface);
-        _ShipScreens.navigationScreen.Load(topRightScreenInterface);
-        _ShipScreens.temperatureScreen.Load(leftScreenInterface);
+        LoadScreens();
+        FetchComponents();
+        StartCoroutine(StartScreensNextFrame());
     }
 
-    public override void EndLevel() { }
+    private IEnumerator StartScreensNextFrame()
+    {
+        yield return null;
+        StartScreens();
+    }
+
+    public override void EndLevel()
+    {
+        if (levelEnded) return;
+        levelEnded = true;
+
+        Debug.Log("Level 2 Ended");
+    }
+
+    private void LoadScreens()
+    {
+        _ShipScreens.fuelScreen.Load(navSequenceInterface);
+        _ShipScreens.navigationScreen.Load(mapInterface);
+        _ShipScreens.temperatureScreen.Load(missionDetailsInterface);
+        _ShipScreens.oxygenScreen.Load(shipHealthInterface);
+    }
+
+    private void FetchComponents()
+    {
+        _navSequenceManager = _ShipScreens.fuelScreen.GetComponentInChildren<NavSequenceManager>(true);
+        _mapInterfaceManager = _ShipScreens.navigationScreen.GetComponentInChildren<MapInterfaceManager>(true);
+    }
+
+    private void StartScreens()
+    {
+        FetchComponents();
+        if (_navSequenceManager == null) return;
+
+        _navSequenceManager.OnOffsetChanged -= HandleOffsetChanged;
+        _navSequenceManager.OnOffsetChanged += HandleOffsetChanged;
+
+        _navSequenceManager.LifeCount = 3;
+        _navSequenceManager.StartScreen();
+    }
+
+    private void HandleOffsetChanged(int newOffset)
+    {
+        if (_mapInterfaceManager == null) return;
+
+        _mapInterfaceManager.ClearErrors();
+
+        for (int j = 0; j < newOffset; j++)
+        {
+            _mapInterfaceManager.SpawnErrorInMap();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (_navSequenceManager != null)
+        {
+            _navSequenceManager.OnOffsetChanged -= HandleOffsetChanged;
+        }
+    }
 }
