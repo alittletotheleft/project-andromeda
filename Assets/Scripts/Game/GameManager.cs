@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private LevelLoadManager _LevelLoadManager;
 
     [Space]
+    [SerializeField] private TransitionEvent _TransitionFadeIn;
+    [SerializeField] private TransitionEvent _TransitionFadeOut;
     [SerializeField] private VoidEvent _LevelStart;
     [SerializeField] private VoidEvent _GameComplete;
     [SerializeField] private SceneLoadEvent _SceneLoad;
@@ -38,7 +40,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        StartCoroutine(TransitionToLevel(_LevelProgression.levels[0], false));
+        StartCoroutine(TransitionToLevel(_LevelProgression.levels[0], false, false));
     }
 
     private bool TryBindExistingLevel(out LevelManager manager)
@@ -76,12 +78,22 @@ public class GameManager : MonoBehaviour
         return currentIndex + 1 >= _LevelProgression.levels.Count;
     }
 
-    private IEnumerator TransitionToLevel(LevelData targetLevel, bool unloadCurrent)
+    private IEnumerator TransitionToLevel(LevelData targetLevel, bool unloadCurrent, bool withFade)
     {
         isTransitioning = true;
         _GameState.isGameRunning = false;
+        bool isFadeComplete;
+        void FadeComplete() => isFadeComplete = true;
+
+        if (withFade)
+        {
+            isFadeComplete = false;
+            _TransitionFadeIn.Invoke(new TransitionEventOptions { callback = FadeComplete });
+            yield return new WaitUntil(() => isFadeComplete);
+        }
 
         EnsureCoreSceneActive();
+        gameOverCanvas.gameObject.SetActive(false);
 
         if (unloadCurrent && _GameState.currentLevel != null)
         {
@@ -100,6 +112,13 @@ public class GameManager : MonoBehaviour
             Debug.LogError($"{name}: Loaded '{targetLevel.sceneName}', but no LevelManager was found.");
         }
 
+        if (withFade)
+        {
+            isFadeComplete = false;
+            _TransitionFadeOut.Invoke(new TransitionEventOptions { callback = FadeComplete });
+            yield return new WaitUntil(() => isFadeComplete);
+        }
+
         isTransitioning = false;
     }
 
@@ -116,7 +135,7 @@ public class GameManager : MonoBehaviour
         }
 
         LevelData nextLevel = GetNextLevel();
-        StartCoroutine(TransitionToLevel(nextLevel, true));
+        StartCoroutine(TransitionToLevel(nextLevel, true, false));
     }
 
     public void OnGameOver()
@@ -127,8 +146,7 @@ public class GameManager : MonoBehaviour
 
     public void OnGameRestart()
     {
-        StartCoroutine(TransitionToLevel(_GameState.currentLevel, true));
-        gameOverCanvas.gameObject.SetActive(false);
+        StartCoroutine(TransitionToLevel(_GameState.currentLevel, true, true));
     }
 
     public void OnGameComplete()

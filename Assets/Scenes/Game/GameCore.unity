@@ -4150,6 +4150,8 @@ MonoBehaviour:
   _LevelProgression: {fileID: 11400000, guid: 25c01736ad0be2f4eb63efb124355934, type: 2}
   _ShipManager: {fileID: 941066591}
   _LevelLoadManager: {fileID: 86577030}
+  _TransitionFadeIn: {fileID: 11400000, guid: cda123a502728934dbe9535641a9f1fa, type: 2}
+  _TransitionFadeOut: {fileID: 11400000, guid: 293a47b4313c93f4d8edc4bfbf8c3fb6, type: 2}
   _LevelStart: {fileID: 11400000, guid: 48e095d18199f5446bfb578fda0bef8f, type: 2}
   _GameComplete: {fileID: 11400000, guid: 6dbdeed7d64a69748bccd84a2fe8630a, type: 2}
   _SceneLoad: {fileID: 11400000, guid: 0709a0358adbcd64e93b392e9faf2cff, type: 2}
