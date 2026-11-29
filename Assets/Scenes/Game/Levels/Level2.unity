@@ -173,8 +173,8 @@ MonoBehaviour:
   _LevelComplete: {fileID: 11400000, guid: a9f35094929024243bca7e1cc60f0759, type: 2}
   _TimelinePlay: {fileID: 11400000, guid: 222371a71fbbcbf43b43a82077af8d1d, type: 2}
   _TimelineStop: {fileID: 11400000, guid: 067b3521cbe99b847a369b70fa3c22a5, type: 2}
-  introScene: {fileID: 11400000, guid: 04341424c6aa7cf41b2e526782f46ffe, type: 2}
-  outroScene: {fileID: 11400000, guid: 876d396790efe0449ba057c8b33a0d7f, type: 2}
+  introScene: {fileID: 11400000, guid: 8d9176dd4df880442bd44ebb39f9a23c, type: 2}
+  outroScene: {fileID: 11400000, guid: 6d8200bd886c2654cbca0f128ee7a6cc, type: 2}
   DEBUG_skipIntroScene: 0
   navSequenceInterface: {fileID: 5818618228240128855, guid: cab46a23664ee254f97ed04a15705349, type: 3}
   mapInterface: {fileID: 5818618228240128855, guid: 44c1416038c08ee4485d48170bd15454, type: 3}

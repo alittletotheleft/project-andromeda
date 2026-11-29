@@ -52,6 +52,13 @@ public class Level4Manager : LevelManager
             _simonSaysManager = GetComponent<SimonSaysManager>();
         }
 
+        _TimelinePlay.Invoke(new TimelineEventOptions {
+            sequence = introScene, callback = Initialize 
+        });
+    }
+
+    private void Initialize(TimelineCallbackEventOptions options)
+    {
         LoadMenuInterface();
 
         fuelInterface.ResetPhase();
@@ -174,10 +181,17 @@ public class Level4Manager : LevelManager
 
         if (fuelInterface._currentPhase == 3)
         {
-            _LevelComplete.Invoke();
+            _TimelinePlay.Invoke(new TimelineEventOptions {
+                sequence = outroScene, callback = OnLevelComplete 
+            });
             return;
         }
 
         ScreenStartup();
+    }
+
+    public void OnLevelComplete(TimelineCallbackEventOptions options)
+    {
+        _LevelComplete.Invoke();
     }
 }
