@@ -682,9 +682,9 @@ MonoBehaviour:
   refreshSpeed: 0.1
   activateScreen: 1
   oxygenText: {fileID: 5551580928461738516}
-  oxygenDecay: 0.12
+  oxygenDecay: 0.23
   thresholdText: {fileID: 4681036099157223943}
-  threshold: 75
+  threshold: 60
   catchZone: {fileID: 501441792944469083}
   timerWhenCatched: 0
 --- !u!1 &4702901342334599746

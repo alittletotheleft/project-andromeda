@@ -1049,7 +1049,7 @@ MonoBehaviour:
   statusText: {fileID: 8534432324594598291}
   integrityText: {fileID: 6024974065173048064}
   temperatureSlider: {fileID: 5008154455339222234}
-  maxTimeOverflow: 8
+  maxTimeOverflow: 10
   validThreshold: {x: 0, y: 35}
   initialTemperature: 25
   temperatureDecay: 0.2

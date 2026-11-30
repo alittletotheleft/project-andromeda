@@ -21,6 +21,11 @@ public class OxygenManager : BaseRefreshScreen, IHealthDamageable
     public void StartScreen()
     {
         oxygen = initialOxygenLevel;
+        activateScreen = true; // Ensure screen loop is active
+        if (catchZone != null)
+        {
+            catchZone.ResetZone();
+        }
         InitializeScreen();
     }
     
@@ -32,7 +37,8 @@ public class OxygenManager : BaseRefreshScreen, IHealthDamageable
     protected override void RefreshDisplay()
     {
         oxygenText.text = oxygen.ToString("F2") + "%";
-        thresholdText.text = threshold.ToString("F1") + "%";
+        oxygenText.color =(oxygen < threshold) ? Color.red : Color.white;
+        thresholdText.text = threshold.ToString("F1") + ((oxygen < threshold) ? "% (WARNING: UNSAFE)" : "%");
     }
 
     protected override IEnumerator CoroutineUpdate()
