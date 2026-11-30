@@ -6,6 +6,7 @@ public class Ship : ShipComponent
     [SerializeField] private ShipEvent _ShipMove;
     [SerializeField] private float moveSpeed = 10f;
     [SerializeField] private float maxXPosition = 10f;
+    [SerializeField] private float maxTiltAngle = 10f;
     private Vector3 lastPosition;
 
     public override void Awake()
@@ -23,6 +24,8 @@ public class Ship : ShipComponent
         Vector3 clamped = transform.position;
         clamped.x = Mathf.Clamp(clamped.x, -maxXPosition, maxXPosition);
         transform.position = clamped;
+
+        // transform.eulerAngles = new Vector3(0, 0, options.normalizedTurn * maxTiltAngle);
 
         if (lastPosition != transform.position)
         {

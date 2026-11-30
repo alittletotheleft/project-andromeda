@@ -34174,3 +34174,7 @@ MonoBehaviour:
   _AsteroidMove: {fileID: 11400000, guid: 6984b1409fe75c0409466118226e6717, type: 2}
   _AsteroidHit: {fileID: 11400000, guid: b9a7fe54d7e35a641ae5abe6ae101d35, type: 2}
   _AsteroidDodge: {fileID: 11400000, guid: 426f99abe356cd343ab179cb2b600edc, type: 2}
+  explosionParticles: {fileID: 0}
+  _SoundEffectPlay: {fileID: 11400000, guid: 87b569ca2769a804b9e7cf9e9f922655, type: 2}
+  asteroidHit: {fileID: 11400000, guid: 356ff459d413c934f82c8432b3eca441, type: 2}
+  asteroidWhizz: {fileID: 11400000, guid: 7124ae0537f1fde47b0e082e32eb25e8, type: 2}

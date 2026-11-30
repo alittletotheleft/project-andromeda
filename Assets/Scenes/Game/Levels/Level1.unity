@@ -208,8 +208,8 @@ MonoBehaviour:
   _TimelinePlay: {fileID: 11400000, guid: 222371a71fbbcbf43b43a82077af8d1d, type: 2}
   _TimelineStop: {fileID: 11400000, guid: 067b3521cbe99b847a369b70fa3c22a5, type: 2}
   introScene: {fileID: 11400000, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
-  outroScene: {fileID: 11400000, guid: 2abf4a8e5a53e0d4e95d41c1451f1b0a, type: 2}
-  DEBUG_skipIntroScene: 1
+  outroScene: {fileID: 11400000, guid: c0bd16683bdc78a43953a43afedbc630, type: 2}
+  DEBUG_skipIntroScene: 0
   asteroidWarningInterface: {fileID: 5818618228240128855, guid: e296034143aa307408ccae0820f11538, type: 3}
   asteroidNavigationInterface: {fileID: 5818618228240128855, guid: fa6c44d71ee4fb746af9e9afa0843590, type: 3}
   shipFuelInterface: {fileID: 5818618228240128855, guid: 898402f72ded81540a2efa33b51ac964, type: 3}
@@ -217,6 +217,8 @@ MonoBehaviour:
   _ShipHit: {fileID: 11400000, guid: 4528018fcdfaccb4882c0dc080414d7c, type: 2}
   maxLives: 3
   asteroidMaxCount: 30
+  _SoundEffectPlay: {fileID: 11400000, guid: 87b569ca2769a804b9e7cf9e9f922655, type: 2}
+  asteroidWarning: {fileID: 11400000, guid: 685f4e051aeae74498a9253ee173100f, type: 2}
 --- !u!114 &716928267
 MonoBehaviour:
   m_ObjectHideFlags: 0

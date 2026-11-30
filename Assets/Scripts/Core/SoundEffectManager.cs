@@ -45,6 +45,7 @@ public class SoundEffectManager : MonoBehaviour
             newSource = pool.Dequeue();
         else
             newSource = CreateSource();
+        newSource.gameObject.SetActive(true);
         data = options.data;
         newSource.transform.position = options.position;
 

@@ -9,6 +9,11 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
     [SerializeField] private SteeringWheelEvent _SteeringWheelChanged;
     [SerializeField] private float maxTurnAngle = 120.0f;
     [SerializeField] private float centerSpeed = 100.0f;
+
+    [Header("Audio")]
+    [SerializeField] private SoundEffectEvent _SoundEffectPlay;
+    [SerializeField] private SoundEffectData grab;
+    
     private float currentTurnAngle;
     private float lastTurnAngle;
     private bool isDragging;
@@ -55,6 +60,10 @@ public class SteeringWheel : ShipComponent, IPointerDownHandler, IDragHandler,
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         if (!isHovering) return;
+
+        _SoundEffectPlay.Invoke(new SoundEffectEventOptions {
+            data = grab, position = transform.position
+        });
 
         if (TryGetScreenDirection(eventData, out Vector2 direction))
         {

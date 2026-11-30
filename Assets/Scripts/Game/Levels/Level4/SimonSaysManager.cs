@@ -6,6 +6,11 @@ using Random = UnityEngine.Random;
 
 public class SimonSaysManager : MonoBehaviour
 {
+    [Header("Attempts & Failure Settings")]
+    [SerializeField] private int maxAttempts = 3;
+    [SerializeField] private float errorFlashDuration = 1.5f;
+
+    [Header("Game Progression Settings")]
     [SerializeField] private int maxLevel = 5;
     [SerializeField] private float flashDuration = 1f;
     [SerializeField] private float successFlashDuration = 1.5f;
@@ -13,11 +18,13 @@ public class SimonSaysManager : MonoBehaviour
     [SerializeField] private float delayBetweenRounds = 1.6f;
 
     public event Action OnSimonSaysCompleted;
+    public event Action OnSimonSaysFailed;
 
     private List<P2SimonScreen> _p2SimonScreens = new List<P2SimonScreen>();
     private List<int> _order = new List<int>();
     private int currId = 0;
     private int level = 1;
+    private int remainingAttempts;
     private int inputIndex = 0;
     private bool isAcceptingInput = false;
     private Coroutine gameRoutine;
@@ -46,8 +53,21 @@ public class SimonSaysManager : MonoBehaviour
 
     public void StartGame()
     {
+        StopGame();
         level = 1;
+        remainingAttempts = maxAttempts;
         PlayRound();
+    }
+
+    public void StopGame()
+    {
+        isAcceptingInput = false;
+        if (gameRoutine != null)
+        {
+            StopCoroutine(gameRoutine);
+            gameRoutine = null;
+        }
+        RestartScreens();
     }
 
     private void PlayRound()
@@ -75,7 +95,10 @@ public class SimonSaysManager : MonoBehaviour
     {
         foreach (P2SimonScreen screen in _p2SimonScreens)
         {
-            screen.StartScreen();
+            if (screen != null)
+            {
+                screen.StartScreen();
+            }
         }
     }
 
@@ -84,7 +107,7 @@ public class SimonSaysManager : MonoBehaviour
         isAcceptingInput = false;
         yield return new WaitForSeconds(0.4f);
 
-        // flash the screens
+        // flash sequence
         for (int i = 0; i < _order.Count; i++)
         {
             int targetId = _order[i];
@@ -97,11 +120,11 @@ public class SimonSaysManager : MonoBehaviour
             }
         }
 
-        // prepare for  player input
+        // prepare for player input
         inputIndex = 0;
         foreach (P2SimonScreen screen in _p2SimonScreens)
         {
-            screen.DisplayCleanse();
+            if (screen != null) screen.DisplayCleanse();
         }
         isAcceptingInput = true;
     }
@@ -114,7 +137,6 @@ public class SimonSaysManager : MonoBehaviour
 
         if (clickedId == expectedId)
         {
-            // flash success visual for 1.5 seconds
             P2SimonScreen clickedScreen = GetScreenById(clickedId);
             if (clickedScreen != null)
             {
@@ -123,7 +145,6 @@ public class SimonSaysManager : MonoBehaviour
 
             inputIndex++;
 
-            // check if player completed current sequence
             if (inputIndex >= _order.Count)
             {
                 isAcceptingInput = false;
@@ -131,23 +152,59 @@ public class SimonSaysManager : MonoBehaviour
 
                 if (level > maxLevel)
                 {
-                    // wait for final success flash, then notify Level4Manager (game end)
                     gameRoutine = StartCoroutine(CompleteMinigameRoutine());
                 }
                 else
                 {
-                    // next level
                     gameRoutine = StartCoroutine(NextLevelRoutine());
                 }
             }
         }
         else
         {
-            // Mistake made: reset back to level 1
+            // Failure logic
             isAcceptingInput = false;
-            level = 1;
-            gameRoutine = StartCoroutine(RestartLevelRoutine());
+            remainingAttempts--;
+
+            if (remainingAttempts > 0)
+            {
+                gameRoutine = StartCoroutine(HandleMistakeRoutine());
+            }
+            else
+            {
+                gameRoutine = StartCoroutine(SelfDestructRoutine());
+            }
         }
+    }
+
+    private IEnumerator HandleMistakeRoutine()
+    {
+        // Broadcast error message across screens
+        string errorMsg = $"Error: {remainingAttempts} attempts remaining";
+        foreach (var screen in _p2SimonScreens)
+        {
+            if (screen != null) screen.ShowErrorMessage(errorMsg);
+        }
+
+        yield return new WaitForSeconds(errorFlashDuration);
+        
+        level = 1;
+        PlayRound();
+    }
+
+    private IEnumerator SelfDestructRoutine()
+    {
+        for (int count = 3; count >= 0; count--)
+        {
+            string failMsg = $"ANTIVIRUS FAILED. CLOUD HAS TAKEN OVER. SELF-DESTRUCT IN {count}";
+            foreach (var screen in _p2SimonScreens)
+            {
+                if (screen != null) screen.ShowErrorMessage(failMsg);
+            }
+            yield return new WaitForSeconds(1.0f);
+        }
+
+        OnSimonSaysFailed?.Invoke();
     }
 
     private IEnumerator CompleteMinigameRoutine()
@@ -159,12 +216,6 @@ public class SimonSaysManager : MonoBehaviour
     private IEnumerator NextLevelRoutine()
     {
         yield return new WaitForSeconds(delayBetweenRounds);
-        PlayRound();
-    }
-
-    private IEnumerator RestartLevelRoutine()
-    {
-        yield return new WaitForSeconds(0.8f);
         PlayRound();
     }
 

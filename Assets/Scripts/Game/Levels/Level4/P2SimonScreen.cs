@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class P2SimonScreen : BaseRefreshScreen
@@ -7,6 +8,10 @@ public class P2SimonScreen : BaseRefreshScreen
     [SerializeField] private GameObject cleanseView;
     [SerializeField] private GameObject infectOverlay;
     [SerializeField] private GameObject successImage;
+
+    [Header("Error & Game Over UI")]
+    [SerializeField] private GameObject errorOverlay;
+    [SerializeField] private TMP_Text errorText;
     
     private int screenId;
     private bool flashing = false;
@@ -39,6 +44,18 @@ public class P2SimonScreen : BaseRefreshScreen
         if (cleanseView != null) cleanseView.SetActive(false);
         if (infectOverlay != null) infectOverlay.SetActive(false);
         if (successImage != null) successImage.SetActive(false);
+        ShowErrorOverlay(false);
+    }
+
+    public void ShowErrorMessage(string message)
+    {
+        if (errorText != null) errorText.text = message;
+        ShowErrorOverlay(true);
+    }
+
+    public void ShowErrorOverlay(bool show)
+    {
+        if (errorOverlay != null) errorOverlay.SetActive(show);
     }
 
     public IEnumerator FlashInfect(float duration = 1f)

@@ -1,5 +1,4 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Level3Manager : LevelManager
@@ -25,7 +24,8 @@ public class Level3Manager : LevelManager
 
     public void Update()
     {
-        if (levelEnded || _TimerManager == null) return;
+        if (levelEnded || _TimerManager == null || _TemepratureManager == null || _OxygenManager == null) return;
+
         if (_TimerManager.IsTimeOver() || _TemepratureManager.IsDead() || _OxygenManager.IsDead())
         {
             EndLevel();
@@ -44,12 +44,26 @@ public class Level3Manager : LevelManager
     
     public override void StartLevel()
     {
-        // If you are seeing this, yes I vibed this because someone
-        // decided to use prefabs to pass the fields which makes communciatoion between objects
-        // impossible
-        // I have deicded to keep the comments as a scarrings;
+        // 1. Reset state flags so the level runs fresh
+        levelEnded = false;
         damageTimer = 0f;
-        
+
+        if (DEBUG_skipIntroScene)
+        {
+            Initialize(default);
+            return;
+        }
+
+        _TimelinePlay.Invoke(new TimelineEventOptions {
+           sequence = introScene, callback = Initialize 
+        });
+    }
+
+    private void Initialize(TimelineCallbackEventOptions options)
+    {
+        levelEnded = false;
+        damageTimer = 0f;
+
         LoadMenuInterface();
         LoadScreens();
         FetchComponents();
@@ -66,7 +80,7 @@ public class Level3Manager : LevelManager
 
     private void FetchComponents()
     {
-        // Fetch components from the newly spawned screen instances
+        // Fetch components from the spawned screen instances
         _TemepratureManager = _ShipScreens.temperatureScreen.GetComponentInChildren<TemepratureManager>();
         _OxygenManager      = _ShipScreens.oxygenScreen.GetComponentInChildren<OxygenManager>();
         _HealthManager      = _ShipScreens.fuelScreen.GetComponentInChildren<L3HealthManager>();
@@ -75,10 +89,18 @@ public class Level3Manager : LevelManager
     
     private void StartScreens()
     {
-        _HealthManager.StartScreen();
-        _TemepratureManager.StartScreen();
-        _OxygenManager.StartScreen();
-        _TimerManager.StartScreen();
+        if (_HealthManager != null) _HealthManager.StartScreen();
+        if (_TemepratureManager != null) _TemepratureManager.StartScreen();
+        if (_OxygenManager != null) _OxygenManager.StartScreen();
+        if (_TimerManager != null) _TimerManager.StartScreen();
+    }
+
+    private void StopScreens()
+    {
+        // Stop screen coroutines from continuing after death
+        if (_TemepratureManager != null) _TemepratureManager.activateScreen = false;
+        if (_OxygenManager != null) _OxygenManager.activateScreen = false;
+        if (_TimerManager != null) _TimerManager.activateScreen = false;
     }
 
     public override void EndLevel() 
@@ -86,11 +108,17 @@ public class Level3Manager : LevelManager
         if (levelEnded) return;
         levelEnded = true;
 
-        if (_TimerManager.IsTimeOver())
+        StopScreens();
+
+        if (_TimerManager != null && _TimerManager.IsTimeOver())
         {
-            _LevelComplete.Invoke();
+            _TimelinePlay.Invoke(new TimelineEventOptions {
+                sequence = outroScene, callback = OnLevelComplete 
+            });
         }
-        else if (_TemepratureManager.IsDead() || _OxygenManager.IsDead() || _HealthManager.IsHealthGone())
+        else if ((_TemepratureManager != null && _TemepratureManager.IsDead()) || 
+                 (_OxygenManager != null && _OxygenManager.IsDead()) || 
+                 (_HealthManager != null && _HealthManager.IsHealthGone()))
         {
             _GameOver.Invoke();
         }
@@ -98,6 +126,11 @@ public class Level3Manager : LevelManager
         {
             Debug.Log("Keys keys keys o algo o algo aaaahhhhhh");
         }
+    }
+
+    public void OnLevelComplete(TimelineCallbackEventOptions options)
+    {
+        _LevelComplete.Invoke();
     }
 
     private void ApplyPeriodicDamage(IHealthDamageable damageable)
@@ -110,6 +143,8 @@ public class Level3Manager : LevelManager
 
     private void ReduceHealth()
     {
+        if (_HealthManager == null) return;
+
         _HealthManager.DecreaseHealth(healthReduction);
         if (_HealthManager.IsHealthGone()) 
         {
