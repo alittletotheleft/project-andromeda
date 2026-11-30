@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Ship : ShipComponent
@@ -6,7 +5,7 @@ public class Ship : ShipComponent
     [SerializeField] private ShipEvent _ShipMove;
     [SerializeField] private float moveSpeed = 10f;
     [SerializeField] private float maxXPosition = 10f;
-    [SerializeField] private float maxTiltAngle = 10f;
+    // [SerializeField] private float maxTiltAngle = 10f;
     private Vector3 lastPosition;
 
     public override void Awake()

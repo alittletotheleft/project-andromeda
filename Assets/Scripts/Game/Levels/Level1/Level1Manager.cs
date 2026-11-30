@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Animations;
 using UnityEngine.Timeline;
 
 public class Level1Manager : LevelManager
@@ -20,6 +21,9 @@ public class Level1Manager : LevelManager
     private int asteroidCount;
 
     [Header("Audio")]
+    [SerializeField] private MusicEvent _MusicPlay;
+    [SerializeField] private MusicEvent _MusicAllStop;
+    [SerializeField] private MusicData music;
     [SerializeField] private SoundEffectEvent _SoundEffectPlay;
     [SerializeField] private SoundEffectData asteroidWarning;
 
@@ -53,6 +57,9 @@ public class Level1Manager : LevelManager
         steeringWheel.Activate();
         asteroidCount = 0;
         lives = maxLives;
+        _MusicPlay.Invoke(new MusicEventOptions {
+            data = music, crossfadeDuration = music.CrossfadeDuration
+        });
         SpawnAsteroid();
     }
 
@@ -70,8 +77,10 @@ public class Level1Manager : LevelManager
             return;
         }
 
-        _SoundEffectPlay.Invoke(new SoundEffectEventOptions {
-            data = asteroidWarning, position = transform.position
+        _SoundEffectPlay.Invoke(new SoundEffectEventOptions
+        {
+            data = asteroidWarning,
+            position = transform.position
         });
 
         asteroidCount++;
@@ -100,6 +109,9 @@ public class Level1Manager : LevelManager
 
     public void OnLevelComplete(TimelineCallbackEventOptions options)
     {
+        _MusicAllStop.Invoke(new MusicEventOptions {
+            crossfadeDuration = 2f
+        });
         _LevelComplete.Invoke();
     }
 }

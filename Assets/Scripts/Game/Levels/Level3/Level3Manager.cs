@@ -14,6 +14,11 @@ public class Level3Manager : LevelManager
     [Tooltip("How often damage is applied in seconds (e.g. 1.0 = every second)")]
     [SerializeField] private float damageInterval = 1f;
 
+    [Header("Audio")]
+    [SerializeField] private MusicEvent _MusicPlay;
+    [SerializeField] private MusicEvent _MusicAllStop;
+    [SerializeField] private MusicData music;
+
     private float damageTimer;
     private bool levelEnded = false;
 
@@ -68,6 +73,10 @@ public class Level3Manager : LevelManager
         LoadScreens();
         FetchComponents();
         StartScreens();
+
+        _MusicPlay.Invoke(new MusicEventOptions {
+            data = music, crossfadeDuration = music.CrossfadeDuration
+        });
     }
 
     private void LoadScreens()
@@ -130,6 +139,9 @@ public class Level3Manager : LevelManager
 
     public void OnLevelComplete(TimelineCallbackEventOptions options)
     {
+        _MusicAllStop.Invoke(new MusicEventOptions {
+            crossfadeDuration = 1f
+        });
         _LevelComplete.Invoke();
     }
 

@@ -11,6 +11,11 @@ public class Level2Manager : LevelManager
     [SerializeField] private GameObject missionDetailsInterface;
     [SerializeField] private GameObject shipHealthInterface;
 
+    [Header("Audio")]
+    [SerializeField] private MusicEvent _MusicPlay;
+    [SerializeField] private MusicEvent _MusicAllStop;
+    [SerializeField] private MusicData music;
+
     private NavSequenceManager _navSequenceManager;
     private MapInterfaceManager _mapInterfaceManager;
 
@@ -38,6 +43,9 @@ public class Level2Manager : LevelManager
         LoadScreens();
         FetchComponents();
         StartCoroutine(StartScreensNextFrame());
+        _MusicPlay.Invoke(new MusicEventOptions {
+            data = music, crossfadeDuration = music.CrossfadeDuration
+        });
     }
 
     private IEnumerator StartScreensNextFrame()
@@ -65,6 +73,9 @@ public class Level2Manager : LevelManager
 
     public void OnLevelComplete(TimelineCallbackEventOptions options)
     {
+        _MusicAllStop.Invoke(new MusicEventOptions {
+            crossfadeDuration = 1f
+        });
         _LevelComplete.Invoke();
     }
 

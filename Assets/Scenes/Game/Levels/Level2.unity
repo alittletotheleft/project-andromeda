@@ -180,6 +180,9 @@ MonoBehaviour:
   mapInterface: {fileID: 5818618228240128855, guid: 44c1416038c08ee4485d48170bd15454, type: 3}
   missionDetailsInterface: {fileID: 3541844643950415847, guid: 4d7b13bd8dfa6584d8b241c936bf80d8, type: 3}
   shipHealthInterface: {fileID: 3541844643950415847, guid: 2517086502ad65e4bbe2005333d1d1a1, type: 3}
+  _MusicPlay: {fileID: 11400000, guid: 7334799cc084a98458496367b10e4a38, type: 2}
+  _MusicAllStop: {fileID: 11400000, guid: 25d6479b893a5b245a9f799c66cd1089, type: 2}
+  music: {fileID: 11400000, guid: dfe5a782b0ced3847a108e1056e88ec0, type: 2}
 --- !u!114 &716928267
 MonoBehaviour:
   m_ObjectHideFlags: 0
