@@ -176,7 +176,7 @@ MonoBehaviour:
   _TimelineStop: {fileID: 11400000, guid: 067b3521cbe99b847a369b70fa3c22a5, type: 2}
   introScene: {fileID: 11400000, guid: 6719470ec5497d246a9e66e29115ef83, type: 2}
   outroScene: {fileID: 11400000, guid: 64dacbca72a6bd041a53c56404c0cddb, type: 2}
-  DEBUG_skipIntroScene: 0
+  DEBUG_skipIntroScene: 1
   fuelInterface:
     _p1: {fileID: 0}
     _p2: {fileID: 5818618228240128855, guid: f68611d83e47c8b4bbced83d73e166aa, type: 3}
@@ -236,7 +236,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimonSaysManager
   maxLevel: 5
   flashDuration: 1
-  successFlashDuration: 1.5
+  successFlashDuration: 1
   delayBetweenFlashes: 0.25
   delayBetweenRounds: 0.8
 --- !u!1001 &4788441496671295680

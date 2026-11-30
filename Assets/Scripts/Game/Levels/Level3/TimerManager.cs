@@ -16,6 +16,7 @@ public class TimerManager : BaseRefreshScreen
     public void StartScreen()
     { 
         timeRemaining = timeStart;
+        activateScreen = true;
         InitializeScreen();
     }
     

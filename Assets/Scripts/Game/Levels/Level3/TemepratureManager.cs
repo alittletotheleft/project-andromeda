@@ -25,6 +25,8 @@ public class TemepratureManager : BaseRefreshScreen, IHealthDamageable
     {
         temperature = initialTemperature;
         deathCounter = 0;
+        isPositiveDirection = true; 
+        activateScreen = true;      
         InitializeScreen();
     }
 
@@ -47,8 +49,12 @@ public class TemepratureManager : BaseRefreshScreen, IHealthDamageable
         integrityText.text = $"Integrity: {Mathf.RoundToInt(integrityPercent)}%";
         
         // status
-        statusText.text = (temperature < validThreshold.x) ? "FREEZING" : ((temperature > validThreshold.y) ? "OVERHEAT" : "NORMAL");
-        statusText.color = (temperature < validThreshold.x) ? Color.cyan : ((temperature > validThreshold.y) ? Color.crimson : Color.chartreuse);
+        statusText.text = (temperature < validThreshold.x) ? ((temperature <= temperatureSlider.minValue)? "FREEZING" : "TOO COLD") : 
+            ((temperature > validThreshold.y) ? ((temperature >= temperatureSlider.maxValue)? "OVERHEAT" : "TOO HOT") : 
+                "NORMAL");
+        statusText.color = (temperature < validThreshold.x) ? Color.cyan : 
+            ((temperature > validThreshold.y) ? Color.crimson : 
+                Color.chartreuse);
     }
 
     protected override IEnumerator CoroutineUpdate()

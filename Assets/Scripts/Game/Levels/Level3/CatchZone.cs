@@ -97,4 +97,10 @@ public class CatchZone : MonoBehaviour
         float targetCenterY = target.anchoredPosition.y;
         IsTargetInside = targetCenterY >= zoneMinY && targetCenterY <= zoneMaxY;
     }
+    
+    public void ResetZone()
+    {
+        isJumping = false;
+        currentVelocity = 0f;
+    }
 }

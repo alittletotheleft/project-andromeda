@@ -45,11 +45,21 @@ public class Level4Manager : LevelManager
     [SerializeField] private SimonSaysManager _simonSaysManager;
     private P1InitialUpload _p1InitialUpload;
 
+    private bool levelEnded = false;
+
     public override void StartLevel()
     {
+        levelEnded = false;
+
         if (_simonSaysManager == null)
         {
             _simonSaysManager = GetComponent<SimonSaysManager>();
+        }
+
+        if (DEBUG_skipIntroScene)
+        {
+            Initialize(default);
+            return;
         }
 
         _TimelinePlay.Invoke(new TimelineEventOptions {
@@ -59,8 +69,10 @@ public class Level4Manager : LevelManager
 
     private void Initialize(TimelineCallbackEventOptions options)
     {
+        levelEnded = false;
         LoadMenuInterface();
 
+        // Always ensure phases reset back to Phase 1 on restart
         fuelInterface.ResetPhase();
         navInterface.ResetPhase();
         temperatureInterface.ResetPhase();
@@ -76,7 +88,17 @@ public class Level4Manager : LevelManager
 
     public override void EndLevel()
     {
-        // UnsubscribeEvents(navInterface._currentPhase);
+        if (levelEnded) return;
+        levelEnded = true;
+
+        UnsubscribeEvents(navInterface._currentPhase);
+
+        if (_simonSaysManager != null)
+        {
+            _simonSaysManager.StopGame();
+        }
+
+        _GameOver.Invoke();
     }
 
     private void ScreenStartup()
@@ -132,7 +154,7 @@ public class Level4Manager : LevelManager
 
     private void SubscribeEvents(int phase)
     {
-        if (phase == 1)
+        if (phase == 1 && _p1InitialUpload != null)
         {
             _p1InitialUpload.OnNextPhase -= NextPhase;
             _p1InitialUpload.OnNextPhase += NextPhase;
@@ -141,18 +163,22 @@ public class Level4Manager : LevelManager
         {
             _simonSaysManager.OnSimonSaysCompleted -= NextPhase;
             _simonSaysManager.OnSimonSaysCompleted += NextPhase;
+
+            _simonSaysManager.OnSimonSaysFailed -= EndLevel;
+            _simonSaysManager.OnSimonSaysFailed += EndLevel;
         }
     }
 
     private void UnsubscribeEvents(int phase)
     {
-        if (phase == 1)
+        if (phase == 1 && _p1InitialUpload != null)
         {
             _p1InitialUpload.OnNextPhase -= NextPhase;
         }
         else if (phase == 2 && _simonSaysManager != null)
         {
             _simonSaysManager.OnSimonSaysCompleted -= NextPhase;
+            _simonSaysManager.OnSimonSaysFailed -= EndLevel;
         }
     }
 
@@ -160,7 +186,7 @@ public class Level4Manager : LevelManager
     {
         SubscribeEvents(navInterface._currentPhase);
 
-        if (navInterface._currentPhase == 1)
+        if (navInterface._currentPhase == 1 && _p1InitialUpload != null)
         {
             _p1InitialUpload.StartScreen();
         }
