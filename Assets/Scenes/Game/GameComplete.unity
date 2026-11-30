@@ -1397,6 +1397,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameComplete
   _SceneLoad: {fileID: 11400000, guid: 0709a0358adbcd64e93b392e9faf2cff, type: 2}
   mainMenuScene: {fileID: 11400000, guid: b7bfb3df3cddba44a99d7d03ee10c65c, type: 2}
+  _MusicPlay: {fileID: 11400000, guid: 7334799cc084a98458496367b10e4a38, type: 2}
+  _MusicAllStop: {fileID: 11400000, guid: 25d6479b893a5b245a9f799c66cd1089, type: 2}
+  music: {fileID: 11400000, guid: c328de0fc348f8a418fb1daf568b0f49, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -11,18 +11,33 @@ public class Level2Manager : LevelManager
     [SerializeField] private GameObject missionDetailsInterface;
     [SerializeField] private GameObject shipHealthInterface;
 
+    [Header("Audio")]
+    [SerializeField] private MusicEvent _MusicPlay;
+    [SerializeField] private MusicEvent _MusicAllStop;
+    [SerializeField] private MusicData music;
+
     private NavSequenceManager _navSequenceManager;
     private MapInterfaceManager _mapInterfaceManager;
 
-    private bool levelEnded = false;
+    // private bool levelStartedLol = false;
+    // private bool levelEnded = false;
+
+    private void Awake()
+    {
+        // levelStartedLol = false;
+        // levelEnded = false;
+    }
 
     public void Update()
     {
-        if (levelEnded || _navSequenceManager == null) return;
-        if (_navSequenceManager.IsWin || _navSequenceManager.LifeCount <= 0)
-        {
-            EndLevel();
-        }
+        // Debug.Log($"{name}: {levelEnded}, {_navSequenceManager == null}, {levelStartedLol}");
+        // if (levelEnded || _navSequenceManager == null) return;
+        // if (!levelStartedLol) return;
+        // // Debug.Log($"{name}: {levelStartedLol}");
+        // if (_navSequenceManager.IsWin || _navSequenceManager.LifeCount <= 0)
+        // {
+        //     EndLevel();
+        // }
     }
 
     public override void StartLevel()
@@ -38,6 +53,10 @@ public class Level2Manager : LevelManager
         LoadScreens();
         FetchComponents();
         StartCoroutine(StartScreensNextFrame());
+        _MusicPlay.Invoke(new MusicEventOptions {
+            data = music, crossfadeDuration = music.CrossfadeDuration
+        });
+        // levelStartedLol = true;
     }
 
     private IEnumerator StartScreensNextFrame()
@@ -48,19 +67,37 @@ public class Level2Manager : LevelManager
 
     public override void EndLevel()
     {
-        if (levelEnded) return;
-        levelEnded = true;
+        // if (levelEnded) return;
+        // levelEnded = true;
 
-        if (_navSequenceManager.IsWin)
-        {
-            _TimelinePlay.Invoke(new TimelineEventOptions {
-                sequence = outroScene, callback = OnLevelComplete 
-            });
-        }
-        else
-        {
-            _GameOver.Invoke();
-        }
+        // if (_navSequenceManager.IsWin)
+        // {
+        //     _MusicAllStop.Invoke(new MusicEventOptions {
+        //         crossfadeDuration = 1f
+        //     });
+        //     _TimelinePlay.Invoke(new TimelineEventOptions {
+        //         sequence = outroScene, callback = OnLevelComplete 
+        //     });
+        // }
+        // else
+        // {
+        //     _GameOver.Invoke();
+        // }
+    }
+
+    public void ONThePLAYERHASWONANDFUCKINGIWAGHGNHJAAAAAAAAHHHHHH()
+    {
+        _MusicAllStop.Invoke(new MusicEventOptions {
+            crossfadeDuration = 1f
+        });
+        _TimelinePlay.Invoke(new TimelineEventOptions {
+            sequence = outroScene, callback = OnLevelComplete 
+        });
+    }
+
+    public void OnThePlayerhasDied()
+    {
+        _GameOver.Invoke();
     }
 
     public void OnLevelComplete(TimelineCallbackEventOptions options)

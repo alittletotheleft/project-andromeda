@@ -217,6 +217,9 @@ MonoBehaviour:
   _ShipHit: {fileID: 11400000, guid: 4528018fcdfaccb4882c0dc080414d7c, type: 2}
   maxLives: 3
   asteroidMaxCount: 30
+  _MusicPlay: {fileID: 11400000, guid: 7334799cc084a98458496367b10e4a38, type: 2}
+  _MusicAllStop: {fileID: 11400000, guid: 25d6479b893a5b245a9f799c66cd1089, type: 2}
+  music: {fileID: 11400000, guid: ed4e3b99a99592a47bd8221a39b70a66, type: 2}
   _SoundEffectPlay: {fileID: 11400000, guid: 87b569ca2769a804b9e7cf9e9f922655, type: 2}
   asteroidWarning: {fileID: 11400000, guid: 685f4e051aeae74498a9253ee173100f, type: 2}
 --- !u!114 &716928267
