@@ -44,7 +44,7 @@ public class MenuScreenManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    private void OnEnable()
     {
         Show(startingScreen);
     }
