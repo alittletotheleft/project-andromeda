@@ -8237,7 +8237,7 @@ PlayableDirector:
   m_GameObject: {fileID: 1452930534}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 64dacbca72a6bd041a53c56404c0cddb, type: 2}
+  m_PlayableAsset: {fileID: 11400000, guid: 6719470ec5497d246a9e66e29115ef83, type: 2}
   m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
@@ -8289,6 +8289,32 @@ PlayableDirector:
     value: {fileID: 2022551552}
   - key: {fileID: 5794139465424411939, guid: 64dacbca72a6bd041a53c56404c0cddb, type: 2}
     value: {fileID: 742227122}
+  - key: {fileID: -3790045320848440744, guid: df2dd628d08c9694999a1395e67c600d, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: -8309050084646036645, guid: c0bd16683bdc78a43953a43afedbc630, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: -7360497225491857998, guid: c0bd16683bdc78a43953a43afedbc630, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: 8512131087023051107, guid: c0bd16683bdc78a43953a43afedbc630, type: 2}
+    value: {fileID: 487712255}
+  - key: {fileID: 7862317687268787632, guid: c0bd16683bdc78a43953a43afedbc630, type: 2}
+    value: {fileID: 742227122}
+  - key: {fileID: 8512131087023051107, guid: 04341424c6aa7cf41b2e526782f46ffe, type: 2}
+    value: {fileID: 487712255}
+  - key: {fileID: -8309050084646036645, guid: 04341424c6aa7cf41b2e526782f46ffe, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: -7360497225491857998, guid: 04341424c6aa7cf41b2e526782f46ffe, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: 7862317687268787632, guid: 04341424c6aa7cf41b2e526782f46ffe, type: 2}
+    value: {fileID: 742227122}
+  - key: {fileID: 7862317687268787632, guid: 6d8200bd886c2654cbca0f128ee7a6cc, type: 2}
+    value: {fileID: 742227122}
+  - key: {fileID: -7360497225491857998, guid: 6d8200bd886c2654cbca0f128ee7a6cc, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: -8309050084646036645, guid: 6d8200bd886c2654cbca0f128ee7a6cc, type: 2}
+    value: {fileID: 2022551552}
+  - key: {fileID: 8512131087023051107, guid: 6d8200bd886c2654cbca0f128ee7a6cc, type: 2}
+    value: {fileID: 487712255}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &1452930537
