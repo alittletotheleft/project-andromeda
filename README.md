@@ -15,6 +15,11 @@ Lots of your ship's systems are either broken or compromised
 by the evil AI.  Your goal is to survive, repair the ship, and deliver the shipment
 while figuring out how to navigate when you cannot trust your own ship.
 
+## Game Controls
+- Drag the steering stick with your mouse in the left or right direction
+- Move your camera around with A and D keys
+- Click on screens to interact with them
+
 ## Created By
 - Claro, Stephen Jakobb (dev)
 - Nacasabog, Joshua (vfx)
