@@ -4,7 +4,8 @@ using UnityEngine;
 [Serializable]
 public struct MusicEventOptions
 {
-    public MusicEvent data;
+    public MusicData data;
+    public float crossfadeDuration;
 }
 
 [CreateAssetMenu(fileName = "New Music Event", menuName = "ScriptableObjects/Events/Music Event")]

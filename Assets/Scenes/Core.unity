@@ -478,6 +478,7 @@ GameObject:
   - component: {fileID: 1114129455}
   - component: {fileID: 1114129456}
   - component: {fileID: 1114129457}
+  - component: {fileID: 1114129458}
   m_Layer: 0
   m_Name: MusicManager
   m_TagString: Untagged
@@ -527,7 +528,47 @@ MonoBehaviour:
   _event: {fileID: 11400000, guid: 7334799cc084a98458496367b10e4a38, type: 2}
   _response:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1114129456}
+        m_TargetAssemblyTypeName: MusicManager, Assembly-CSharp
+        m_MethodName: OnMusicPlay
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1114129458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114129454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adb20cf0cec961e448ee7c02b8fd8650, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicEventListener
+  _event: {fileID: 11400000, guid: 25d6479b893a5b245a9f799c66cd1089, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1114129456}
+        m_TargetAssemblyTypeName: MusicManager, Assembly-CSharp
+        m_MethodName: OnMusicStop
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1690798516
 GameObject:
   m_ObjectHideFlags: 0

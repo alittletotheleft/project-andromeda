@@ -176,7 +176,7 @@ MonoBehaviour:
   _TimelineStop: {fileID: 11400000, guid: 067b3521cbe99b847a369b70fa3c22a5, type: 2}
   introScene: {fileID: 11400000, guid: 6719470ec5497d246a9e66e29115ef83, type: 2}
   outroScene: {fileID: 11400000, guid: 64dacbca72a6bd041a53c56404c0cddb, type: 2}
-  DEBUG_skipIntroScene: 1
+  DEBUG_skipIntroScene: 0
   fuelInterface:
     _p1: {fileID: 0}
     _p2: {fileID: 5818618228240128855, guid: f68611d83e47c8b4bbced83d73e166aa, type: 3}
@@ -193,7 +193,12 @@ MonoBehaviour:
     _p1: {fileID: 0}
     _p2: {fileID: 3541844643950415847, guid: 08cfdddf4f138dc4593c8527321ca236, type: 3}
     _p3: {fileID: 0}
+  hackedOverheadInterface: {fileID: 5818618228240128855, guid: 9b35a3b3dc554c4409b3ec46eebaaede, type: 3}
+  hackedSideInterface: {fileID: 3541844643950415847, guid: 9e10c56a9d07a10409f454085dc11d74, type: 3}
   _simonSaysManager: {fileID: 716928269}
+  _MusicPlay: {fileID: 11400000, guid: 7334799cc084a98458496367b10e4a38, type: 2}
+  _MusicAllStop: {fileID: 11400000, guid: 25d6479b893a5b245a9f799c66cd1089, type: 2}
+  music: {fileID: 11400000, guid: faa45acc59ef5a44d97a23941472270f, type: 2}
 --- !u!114 &716928268
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236,7 +241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimonSaysManager
   maxAttempts: 3
   errorFlashDuration: 1.5
-  maxLevel: 8
+  maxLevel: 6
   flashDuration: 0.8
   successFlashDuration: 0.8
   delayBetweenFlashes: 0.2

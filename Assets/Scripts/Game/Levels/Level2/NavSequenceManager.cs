@@ -37,16 +37,19 @@ public class NavSequenceManager : MonoBehaviour
     [Header("Colors")]
     [SerializeField] private Color correctColor = new Color(0.49f, 0.99f, 0f); // Lawn green
     [SerializeField] private Color wrongColor = new Color(0.95f, 0.35f, 0.35f); // Soft red
-    
+
     [Header("Code Lights")]
     [SerializeField] private GameObject codeLights;
-    private static readonly Color32 LightOnColor  = new Color32(0x42, 0xCE, 0xFF, 255); // #42CEFF
+    private static readonly Color32 LightOnColor = new Color32(0x42, 0xCE, 0xFF, 255); // #42CEFF
     private static readonly Color32 LightOffColor = new Color32(0x45, 0x68, 0x74, 255); // #456874
-    
+
     private int copyPointer = 0;
     private List<Directions> copySequenceList;
     private List<SequenceItem> outputSequenceList;
     private List<TMP_Text> copySequenceTexts = new List<TMP_Text>();
+
+    [SerializeField] private VoidEvent OnFuckingDieIwwanttoDieEvent;
+    [SerializeField] private VoidEvent OnThePlayerSucksASsEvent;
 
     private readonly List<Directions> directions = new List<Directions>()
     {
@@ -55,10 +58,10 @@ public class NavSequenceManager : MonoBehaviour
         Directions.S,
         Directions.W
     };
-    
+
     public bool IsWin = false;
     public int LifeCount = 3;
-    public int directionOffset {get; private set;}
+    public int directionOffset { get; private set; }
     public event System.Action<int> OnOffsetChanged;
 
     public void StartScreen()
@@ -133,7 +136,8 @@ public class NavSequenceManager : MonoBehaviour
         if (copyPointer >= ListSize)
         {
             return;
-        };
+        }
+        ;
 
         Directions newDirection = TransformDirectionInput(direction);
         bool isCorrect = IsDirCorrect(newDirection);
@@ -196,12 +200,21 @@ public class NavSequenceManager : MonoBehaviour
         if (!IsWin)
         {
             LifeCount--;
-            StartScreen(); 
+            if (LifeCount <= 0)
+            {
+                OnThePlayerSucksASsEvent.Invoke();
+                return;
+            }
+            StartScreen();
+        }
+        else
+        {
+            OnFuckingDieIwwanttoDieEvent.Invoke();
         }
     }
 
     public void InputNorth() => PushInput(Directions.N);
     public void InputSouth() => PushInput(Directions.S);
-    public void InputEast()  => PushInput(Directions.E);
-    public void InputWest()  => PushInput(Directions.W);
+    public void InputEast() => PushInput(Directions.E);
+    public void InputWest() => PushInput(Directions.W);
 }

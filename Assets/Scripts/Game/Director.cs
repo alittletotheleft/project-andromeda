@@ -7,6 +7,7 @@ using UnityEngine.Timeline;
 public class Director : MonoBehaviour
 {
     [SerializeField] private PlayableDirector director;
+    [SerializeField] private TimelineTracker tracker;
     private Action<TimelineCallbackEventOptions> currentCallback;
     private bool isQuitting;
 
@@ -24,14 +25,22 @@ public class Director : MonoBehaviour
     private void OnDisable()
     {
         director.stopped -= OnDirectorStopped;
+        tracker.ResetSession();
     }
 
     public void OnTimelinePlay(TimelineEventOptions options)
     {
+        if (tracker.HasViewed(options.sequence))
+        {
+            options.callback.Invoke(new TimelineCallbackEventOptions { });
+            return;
+        }
+        
         currentCallback = options.callback;
         director.playableAsset = options.sequence;
         director.time = 0f;
         director.Play();
+        tracker.MarkViewed(options.sequence);
     }
 
     public void OnTimelineStop(TimelineEventOptions options)
