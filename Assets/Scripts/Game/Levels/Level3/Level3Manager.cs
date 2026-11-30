@@ -121,6 +121,9 @@ public class Level3Manager : LevelManager
 
         if (_TimerManager != null && _TimerManager.IsTimeOver())
         {
+            _MusicAllStop.Invoke(new MusicEventOptions {
+                crossfadeDuration = 1f
+            });
             _TimelinePlay.Invoke(new TimelineEventOptions {
                 sequence = outroScene, callback = OnLevelComplete 
             });
@@ -139,9 +142,6 @@ public class Level3Manager : LevelManager
 
     public void OnLevelComplete(TimelineCallbackEventOptions options)
     {
-        _MusicAllStop.Invoke(new MusicEventOptions {
-            crossfadeDuration = 1f
-        });
         _LevelComplete.Invoke();
     }
 

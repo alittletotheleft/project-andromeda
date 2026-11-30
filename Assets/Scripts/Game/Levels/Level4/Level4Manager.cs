@@ -40,6 +40,8 @@ public class Level4Manager : LevelManager
     [SerializeField] private Phase navInterface;
     [SerializeField] private Phase temperatureInterface;
     [SerializeField] private Phase oxygenInterface;
+    [SerializeField] private GameObject hackedOverheadInterface;
+    [SerializeField] private GameObject hackedSideInterface;
     
     [Header("Managers")]
     [SerializeField] private SimonSaysManager _simonSaysManager;
@@ -84,6 +86,10 @@ public class Level4Manager : LevelManager
         oxygenInterface.ResetPhase();
 
         ScreenStartup();
+
+        _ShipScreens.fuelScreen.Load(hackedOverheadInterface);
+        _ShipScreens.temperatureScreen.Load(hackedSideInterface);
+        _ShipScreens.oxygenScreen.Load(hackedSideInterface);
 
         _MusicPlay.Invoke(new MusicEventOptions {
             data = music, crossfadeDuration = music.CrossfadeDuration
@@ -216,6 +222,9 @@ public class Level4Manager : LevelManager
 
         if (fuelInterface._currentPhase == 3)
         {
+            _MusicAllStop.Invoke(new MusicEventOptions {
+                crossfadeDuration = 1f
+            });
             _TimelinePlay.Invoke(new TimelineEventOptions {
                 sequence = outroScene, callback = OnLevelComplete 
             });
@@ -227,9 +236,6 @@ public class Level4Manager : LevelManager
 
     public void OnLevelComplete(TimelineCallbackEventOptions options)
     {
-        _MusicAllStop.Invoke(new MusicEventOptions {
-            crossfadeDuration = 1f
-        });
         _LevelComplete.Invoke();
     }
 }

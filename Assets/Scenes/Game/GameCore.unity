@@ -5744,7 +5744,6 @@ MonoBehaviour:
   - 0
   - 70
   - 180
-  maxTiltAngle: 3
   turnDuration: 0.4
   overshoot: 0.5
   invertDirection: 0
@@ -8358,6 +8357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Director
   director: {fileID: 1452930536}
+  tracker: {fileID: 11400000, guid: f31ad5c3afe949e4980ff1790ee1b45b, type: 2}
 --- !u!114 &1452930539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45495,7 +45495,6 @@ MonoBehaviour:
   _ShipMove: {fileID: 11400000, guid: efe14abdedb468849b0fb8e244e5c130, type: 2}
   moveSpeed: 30
   maxXPosition: 6
-  maxTiltAngle: 10
 --- !u!114 &8085098089355809570
 MonoBehaviour:
   m_ObjectHideFlags: 0

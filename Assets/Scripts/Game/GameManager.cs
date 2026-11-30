@@ -27,7 +27,6 @@ public class GameManager : MonoBehaviour
     {
         _ShipManager.InitializeShipData();
         _GameState.Initialize();
-        gameOverCanvas.gameObject.SetActive(false);
         isTransitioning = false;
     }
 
@@ -120,6 +119,7 @@ public class GameManager : MonoBehaviour
         }
 
         isTransitioning = false;
+        gameOverCanvas.gameObject.SetActive(false);
     }
 
     public void OnLevelComplete()

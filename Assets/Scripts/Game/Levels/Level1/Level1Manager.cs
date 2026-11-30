@@ -69,6 +69,9 @@ public class Level1Manager : LevelManager
 
         if (asteroidCount >= asteroidMaxCount)
         {
+            _MusicAllStop.Invoke(new MusicEventOptions {
+                crossfadeDuration = 2f
+            });
             _TimelinePlay.Invoke(new TimelineEventOptions
             {
                 sequence = outroScene,
@@ -109,9 +112,6 @@ public class Level1Manager : LevelManager
 
     public void OnLevelComplete(TimelineCallbackEventOptions options)
     {
-        _MusicAllStop.Invoke(new MusicEventOptions {
-            crossfadeDuration = 2f
-        });
         _LevelComplete.Invoke();
     }
 }
