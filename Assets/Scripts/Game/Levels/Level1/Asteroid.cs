@@ -49,7 +49,8 @@ public class Asteroid : MonoBehaviour
 
     private void DestroySelf()
     {
-        // Play particles
+        GameObject particles = Instantiate(explosionParticles);
+        particles.transform.position = transform.position;
         gameObject.SetActive(false);
         Destroy(gameObject);
     }
