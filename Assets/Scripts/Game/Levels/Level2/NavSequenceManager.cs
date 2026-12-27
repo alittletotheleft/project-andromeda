@@ -1,7 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Serialization;
 
 public enum Directions
 {
@@ -33,22 +35,18 @@ public class NavSequenceManager : MonoBehaviour
     [Header("Nav Sequence Displays")]
     [SerializeField] private Transform CopySequenceUI;
     [SerializeField] private Transform OutputSequenceUI;
+    [SerializeField] private GameObject SequenceErrorOverlay;
 
     [Header("Colors")]
-    [SerializeField] private Color correctColor = new Color(0.49f, 0.99f, 0f); // Lawn green
-    [SerializeField] private Color wrongColor = new Color(0.95f, 0.35f, 0.35f); // Soft red
-
-    [Header("Code Lights")]
-    [SerializeField] private GameObject codeLights;
-    private static readonly Color32 LightOnColor = new Color32(0x42, 0xCE, 0xFF, 255); // #42CEFF
-    private static readonly Color32 LightOffColor = new Color32(0x45, 0x68, 0x74, 255); // #456874
+    [SerializeField] private Color correctColor = new Color(0.49f, 0.99f, 0f); 
+    [SerializeField] private Color wrongColor = new Color(0.95f, 0.35f, 0.35f); 
 
     private int copyPointer = 0;
     private List<Directions> copySequenceList;
     private List<SequenceItem> outputSequenceList;
     private List<TMP_Text> copySequenceTexts = new List<TMP_Text>();
 
-    [SerializeField] private VoidEvent OnFuckingDieIwwanttoDieEvent;
+    [FormerlySerializedAs("OnFuckingDieIwwanttoDieEvent")] [SerializeField] private VoidEvent OnCorrectNavSequenceInput;
     [SerializeField] private VoidEvent OnThePlayerSucksASsEvent;
 
     private readonly List<Directions> directions = new List<Directions>()
@@ -60,7 +58,6 @@ public class NavSequenceManager : MonoBehaviour
     };
 
     public bool IsWin = false;
-    public int LifeCount = 3;
     public int directionOffset { get; private set; }
     public event System.Action<int> OnOffsetChanged;
 
@@ -72,7 +69,6 @@ public class NavSequenceManager : MonoBehaviour
         InitializeSequences();
         PopulateCopySequenceUI();
         UpdateCopyPointerUnderline();
-        SetLightsUI(LifeCount);
     }
 
     private void ClearUI()
@@ -80,6 +76,7 @@ public class NavSequenceManager : MonoBehaviour
         foreach (Transform child in CopySequenceUI) Destroy(child.gameObject);
         foreach (Transform child in OutputSequenceUI) Destroy(child.gameObject);
         copySequenceTexts.Clear();
+        SequenceErrorOverlay.SetActive(false);
     }
 
     private void InitializeSequences()
@@ -166,22 +163,6 @@ public class NavSequenceManager : MonoBehaviour
         text.color = isCorrect ? correctColor : wrongColor;
     }
 
-    private void SetLightsUI(int count)
-    {
-        if (codeLights == null) return;
-
-        int childCount = codeLights.transform.childCount;
-        count = Mathf.Clamp(count, 0, childCount);
-
-        for (int j = 0; j < childCount; j++)
-        {
-            if (codeLights.transform.GetChild(j).TryGetComponent(out Image lightImage))
-            {
-                lightImage.color = (j < count) ? LightOnColor : LightOffColor;
-            }
-        }
-    }
-
     private bool IsSequenceCorrect()
     {
         bool isCorrect = false;
@@ -199,18 +180,20 @@ public class NavSequenceManager : MonoBehaviour
         IsWin = IsSequenceCorrect();
         if (!IsWin)
         {
-            LifeCount--;
-            if (LifeCount <= 0)
-            {
-                OnThePlayerSucksASsEvent.Invoke();
-                return;
-            }
-            StartScreen();
+            StartCoroutine(DisplaySequenceError());
         }
         else
         {
-            OnFuckingDieIwwanttoDieEvent.Invoke();
+            OnCorrectNavSequenceInput.Invoke();
         }
+    }
+
+    IEnumerator DisplaySequenceError()
+    {
+        SequenceErrorOverlay.SetActive(true);
+        yield return new WaitForSeconds(2f);
+        SequenceErrorOverlay.SetActive(false);
+        StartScreen();
     }
 
     public void InputNorth() => PushInput(Directions.N);
