@@ -126,8 +126,6 @@ public class Level2Manager : LevelManager
 
         _navSequenceManager.OnOffsetChanged -= HandleOffsetChanged;
         _navSequenceManager.OnOffsetChanged += HandleOffsetChanged;
-
-        _navSequenceManager.LifeCount = 3;
         _navSequenceManager.StartScreen();
     }
 
